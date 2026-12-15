@@ -1,0 +1,62 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Developer.JsonFormatterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <Grid Padding="28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{l:L Key=Tool.json.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Json.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <!-- Controls / 操作栏 -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+            <Button Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Json.Format}" Click="Format_Click" />
+            <Button Content="{l:L Key=Json.Minify}" Click="Minify_Click" />
+            <ComboBox x:Name="IndentBox" SelectedIndex="0" MinWidth="120">
+                <ComboBoxItem Tag="2" Content="{l:L Key=Json.Indent2}" />
+                <ComboBoxItem Tag="4" Content="{l:L Key=Json.Indent4}" />
+                <ComboBoxItem Tag="0" Content="{l:L Key=Json.IndentTab}" />
+            </ComboBox>
+            <CheckBox x:Name="SortKeysBox" Content="{l:L Key=Json.SortKeys}" VerticalAlignment="Center" />
+            <Button Content="{l:L Key=Common.Copy}" Click="Copy_Click" />
+            <Button Content="{l:L Key=Common.Clear}" Click="Clear_Click" />
+        </StackPanel>
+
+        <InfoBar x:Name="StatusBar" Grid.Row="2" IsOpen="False" IsClosable="False" />
+
+        <!-- Input / Output side by side -->
+        <Grid Grid.Row="3" ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox
+                x:Name="InputBox"
+                Header="{l:L Key=Common.Input}"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                FontFamily="{StaticResource MonoFont}"
+                ScrollViewer.VerticalScrollBarVisibility="Auto" />
+
+            <TextBox
+                x:Name="OutputBox"
+                Grid.Column="1"
+                Header="{l:L Key=Common.Output}"
+                AcceptsReturn="True"
+                IsReadOnly="True"
+                TextWrapping="Wrap"
+                FontFamily="{StaticResource MonoFont}"
+                ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        </Grid>
+    </Grid>
+</Page>

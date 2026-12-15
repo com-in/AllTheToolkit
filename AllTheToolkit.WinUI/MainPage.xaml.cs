@@ -1,112 +1,204 @@
-
+using AllTheToolkit.WinUI.Localization;
+using AllTheToolkit.WinUI.Pages.Settings;
+using AllTheToolkit.WinUI.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using AllTheToolkit.WinUI.Pages.Converters;
+using Microsoft.UI.Xaml.Input;
 
 namespace AllTheToolkit;
 
 public sealed partial class MainPage : Page
 {
-    public MainPage()
+    // Current shell section (nav tag), used to refresh after favorites change.
+    // 当前主界面分区（导航标签），用于收藏变化后刷新。
+    private string _section = "Home";
+
+    public MainPage() : this(false)
+    {
+    }
+
+    public MainPage(bool openSettings)
     {
         InitializeComponent();
 
-        QuickTools.ItemsSource = new ToolItem[]
+        ApplyNavPaneMode();
+
+        Loaded += (_, _) =>
         {
-            new("Data unit converter",
-                "Convert data sizes and rates", "\uE8EF",
-                typeof(DataUnitConverterPage)),
+            if (RootNavigation.SettingsItem is NavigationViewItem settingsItem)
+                settingsItem.Content = Loc.Get("Nav.Settings");
 
-            new("Image converter",
-                "Convert image formats", "\uEB9F"),
-
-            new("Audio converter",
-                "Convert audio files", "\uE8D6"),
-
-            new("Video converter",
-                "Convert video formats", "\uE714"),
-
-            new("JSON formatter",
-                "Format and validate JSON", "\uE943"),
-
-            new("File hash",
-                "Calculate file checksums", "\uE72E"),
-
-            new("Unit converter",
-                "Convert common units", "\uE8AB")
+            if (openSettings)
+            {
+                RootNavigation.SelectedItem = RootNavigation.SettingsItem;
+                OpenSettings();
+            }
+            else
+            {
+                RootNavigation.SelectedItem = HomeItem;
+                ShowSection("Home");
+            }
         };
     }
 
-    private void Navigation_SelectionChanged(
-        NavigationView sender,
-        NavigationViewSelectionChangedEventArgs args)
+    /// <summary>
+    /// Applies navigation pane style from settings.
+    /// 根据设置应用导航栏样式。
+    /// </summary>
+    public void ApplyNavPaneMode()
     {
-        if (PageTitle is null ||
-            HomeContent is null ||
-            PlaceholderText is null)
-            return;
+        RootNavigation.PaneDisplayMode = SettingsService.Current.NavPane switch
+        {
+            "top" => NavigationViewPaneDisplayMode.Top,
+            "compact" => NavigationViewPaneDisplayMode.LeftCompact,
+            _ => NavigationViewPaneDisplayMode.Left
+        };
+    }
 
+    // ── Navigation / 导航 ──
+
+    private void Navigation_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
+    {
+        if (args.IsSettingsInvoked)
+        {
+            OpenSettings();
+            return;
+        }
+
+        if (args.InvokedItemContainer?.Tag is string tag)
+            ShowSection(tag);
+    }
+
+    /// <summary>
+    /// Shows a list of tools for a nav section.
+    /// 显示某个导航分区的工具列表。
+    /// </summary>
+    private void ShowSection(string tag)
+    {
+        _section = tag;
         ShowShell();
 
-        if (args.IsSettingsSelected)
+        var settings = SettingsService.Current;
+        bool isHome = tag == "Home";
+
+        IEnumerable<ToolInfo> tools = tag switch
         {
-            PageTitle.Text = "Settings";
-            HomeContent.Visibility = Visibility.Collapsed;
-            PlaceholderText.Visibility = Visibility.Visible;
-            return;
-        }
-
-        if (args.SelectedItem is not NavigationViewItem item)
-            return;
-
-        // Converters currently opens the data unit converter directly.
-        // 转换器分类暂时直接打开数据单位转换工具。
-        if (item.Tag?.ToString() == "Converters")
-        {
-            OpenTool(typeof(DataUnitConverterPage));
-            return;
-        }
-
-        PageTitle.Text = item.Content?.ToString() ?? "";
-
-        bool isHome = item.Tag?.ToString() == "Home";
-
-        HomeContent.Visibility = isHome
-            ? Visibility.Visible
-            : Visibility.Collapsed;
-
-        PlaceholderText.Visibility = isHome
-            ? Visibility.Collapsed
-            : Visibility.Visible;
-    }
-
-    private async void QuickTools_ItemClick(
-        object sender,
-        ItemClickEventArgs e)
-    {
-        if (e.ClickedItem is not ToolItem tool)
-            return;
-
-        if (tool.PageType is not null)
-        {
-            OpenTool(tool.PageType);
-            return;
-        }
-
-        var dialog = new ContentDialog
-        {
-            Title = tool.Name,
-            Content = "This tool is under development.",
-            CloseButtonText = "OK",
-            XamlRoot = XamlRoot
+            "Home" => ToolRegistry.All,
+            "Favorites" => settings.Favorites.Select(ToolRegistry.Find).OfType<ToolInfo>(),
+            "Recent" => settings.Recent.Select(ToolRegistry.Find).OfType<ToolInfo>(),
+            _ => ToolRegistry.All.Where(t => t.Category == tag)
         };
 
-        await dialog.ShowAsync();
+        var recent = settings.Recent.Select(ToolRegistry.Find).OfType<ToolInfo>().ToList();
+
+        PageTitle.Text = Loc.Get("Nav." + tag);
+        WelcomeBanner.Visibility = Show(isHome && settings.ShowWelcomeBanner);
+        RecentHeader.Visibility = RecentGrid.Visibility = Show(isHome && recent.Count > 0);
+        RecentGrid.ItemsSource = isHome ? recent : null;
+        SectionHeader.Visibility = Show(isHome);
+
+        SetTools(tools.ToList(), tag switch
+        {
+            "Favorites" => "Empty.Favorites",
+            "Recent" => "Empty.Recent",
+            _ => "Empty.Category"
+        });
     }
 
-    // Show a tool page inside the shell.
-    // 在主界面中显示工具页面。
-    private void OpenTool(Type pageType)
+    private void ShowSearchResults(string query)
+    {
+        _section = "Search";
+        ShowShell();
+
+        PageTitle.Text = Loc.Format("Search.Results", query.Trim());
+        WelcomeBanner.Visibility = Visibility.Collapsed;
+        RecentHeader.Visibility = RecentGrid.Visibility = Visibility.Collapsed;
+        SectionHeader.Visibility = Visibility.Collapsed;
+
+        SetTools(ToolRegistry.Search(query).ToList(), "Empty.Search");
+        RootNavigation.SelectedItem = null;
+    }
+
+    private void SetTools(List<ToolInfo> tools, string emptyKey)
+    {
+        ToolsGrid.ItemsSource = tools;
+        EmptyText.Text = Loc.Get(emptyKey);
+        EmptyText.Visibility = Show(tools.Count == 0);
+    }
+
+    private static Visibility Show(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
+
+    // ── Tool cards / 工具卡片 ──
+
+    private void ToolGrid_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is ToolInfo tool)
+            OpenTool(tool);
+    }
+
+    // Context menu: open / toggle favorite.
+    // 右键菜单：打开 / 切换收藏。
+    private void ToolGrid_RightTapped(object sender, RightTappedRoutedEventArgs e)
+    {
+        if (e.OriginalSource is not FrameworkElement element ||
+            element.DataContext is not ToolInfo tool)
+            return;
+
+        bool isFavorite = SettingsService.IsFavorite(tool.Id);
+
+        var open = new MenuFlyoutItem
+        {
+            Text = Loc.Get("Menu.Open"),
+            Icon = new SymbolIcon(Symbol.OpenWith)
+        };
+        open.Click += (_, _) => OpenTool(tool);
+
+        var favorite = new MenuFlyoutItem
+        {
+            Text = Loc.Get(isFavorite ? "Menu.Unfavorite" : "Menu.Favorite"),
+            Icon = new SymbolIcon(isFavorite ? Symbol.UnFavorite : Symbol.Favorite)
+        };
+        favorite.Click += (_, _) =>
+        {
+            SettingsService.ToggleFavorite(tool.Id);
+
+            if (_section == "Favorites")
+                ShowSection(_section);
+        };
+
+        var flyout = new MenuFlyout();
+        flyout.Items.Add(open);
+        flyout.Items.Add(favorite);
+        flyout.ShowAt(element, e.GetPosition(element));
+        e.Handled = true;
+    }
+
+    private async void OpenTool(ToolInfo tool)
+    {
+        if (tool.PageType is null)
+        {
+            var dialog = new ContentDialog
+            {
+                Title = tool.Name,
+                Content = Loc.Get("Dialog.InDevelopment"),
+                CloseButtonText = Loc.Get("Common.OK"),
+                XamlRoot = XamlRoot,
+                RequestedTheme = ActualTheme
+            };
+
+            await dialog.ShowAsync();
+            return;
+        }
+
+        SettingsService.AddRecent(tool.Id);
+        ShowInFrame(tool.PageType);
+    }
+
+    private void OpenSettings() => ShowInFrame(typeof(SettingsPage));
+
+    // Show a page inside the shell.
+    // 在主界面中显示页面。
+    private void ShowInFrame(Type pageType)
     {
         if (ToolFrame.Content?.GetType() != pageType)
             ToolFrame.Navigate(pageType);
@@ -119,16 +211,28 @@ public sealed partial class MainPage : Page
     // 返回主界面内置内容。
     private void ShowShell()
     {
-        if (ToolFrame is null || ShellContent is null)
-            return;
-
         ToolFrame.Visibility = Visibility.Collapsed;
         ShellContent.Visibility = Visibility.Visible;
     }
-}
 
-public sealed record ToolItem(
-    string Name,
-    string Description,
-    string Glyph,
-    Type? PageType = null);
+    // ── Search / 搜索 ──
+
+    private void SearchBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    {
+        if (args.Reason == AutoSuggestionBoxTextChangeReason.UserInput)
+            sender.ItemsSource = ToolRegistry.Search(sender.Text).ToList();
+    }
+
+    private void SearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+    {
+        if (args.ChosenSuggestion is ToolInfo tool)
+        {
+            OpenTool(tool);
+            sender.Text = "";
+        }
+        else if (!string.IsNullOrWhiteSpace(args.QueryText))
+        {
+            ShowSearchResults(args.QueryText);
+        }
+    }
+}

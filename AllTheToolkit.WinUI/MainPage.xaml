@@ -1,192 +1,150 @@
 <Page
     x:Class="AllTheToolkit.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <Page.Resources>
+        <!-- Tool card / 工具卡片 -->
+        <DataTemplate x:Key="ToolCardTemplate">
+            <Border
+                Width="210"
+                Height="112"
+                Padding="16"
+                CornerRadius="8"
+                BorderThickness="1"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+
+                <StackPanel Spacing="6">
+                    <FontIcon
+                        Glyph="{Binding Glyph}"
+                        FontSize="24"
+                        HorizontalAlignment="Left"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+
+                    <TextBlock
+                        Text="{Binding Name}"
+                        FontWeight="SemiBold"
+                        TextTrimming="CharacterEllipsis" />
+
+                    <TextBlock
+                        Text="{Binding Description}"
+                        FontSize="12"
+                        TextWrapping="Wrap"
+                        MaxLines="2"
+                        TextTrimming="CharacterEllipsis"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Page.Resources>
 
     <NavigationView
         x:Name="RootNavigation"
         PaneDisplayMode="Left"
-        OpenPaneLength="200"
+        OpenPaneLength="220"
         IsBackButtonVisible="Collapsed"
         IsSettingsVisible="True"
-        IsBackEnabled="False"
-        SelectionChanged="Navigation_SelectionChanged">
+        ItemInvoked="Navigation_ItemInvoked">
 
         <NavigationView.AutoSuggestBox>
             <AutoSuggestBox
-                PlaceholderText="Search tools"
-                QueryIcon="Find" />
+                x:Name="SearchBox"
+                PlaceholderText="{l:L Key=Nav.Search}"
+                QueryIcon="Find"
+                DisplayMemberPath="Name"
+                TextMemberPath="Name"
+                TextChanged="SearchBox_TextChanged"
+                QuerySubmitted="SearchBox_QuerySubmitted" />
         </NavigationView.AutoSuggestBox>
 
         <NavigationView.MenuItems>
-            <NavigationViewItem
-                Content="Home"
-                Icon="Home"
-                Tag="Home"
-                IsSelected="True" />
-
-            <NavigationViewItem
-                Content="Favorites"
-                Icon="Favorite"
-                Tag="Favorites" />
-
-            <NavigationViewItem
-                Content="Recently used"
-                Icon="Clock"
-                Tag="Recent" />
+            <NavigationViewItem x:Name="HomeItem" Content="{l:L Key=Nav.Home}" Icon="Home" Tag="Home" />
+            <NavigationViewItem Content="{l:L Key=Nav.Favorites}" Icon="Favorite" Tag="Favorites" />
+            <NavigationViewItem Content="{l:L Key=Nav.Recent}" Icon="Clock" Tag="Recent" />
 
             <NavigationViewItemSeparator />
+            <NavigationViewItemHeader Content="{l:L Key=Nav.Tools}" />
 
-            <NavigationViewItemHeader
-                Content="Tools" />
-
-            <NavigationViewItem
-                Content="Image"
-                Icon="Pictures"
-                Tag="Image" />
-
-            <NavigationViewItem
-                Content="Audio"
-                Icon="MusicInfo"
-                Tag="Audio" />
-
-            <NavigationViewItem
-                Content="Video"
-                Icon="Video"
-                Tag="Video" />
-
-            <NavigationViewItem
-                Content="Documents"
-                Icon="Document"
-                Tag="Documents" />
-
-            <NavigationViewItem
-                Content="Text"
-                Icon="Edit"
-                Tag="Text" />
-
-            <NavigationViewItem
-                Content="Developer"
-                Tag="Developer">
+            <NavigationViewItem Content="{l:L Key=Nav.Image}" Icon="Pictures" Tag="Image" />
+            <NavigationViewItem Content="{l:L Key=Nav.Audio}" Icon="MusicInfo" Tag="Audio" />
+            <NavigationViewItem Content="{l:L Key=Nav.Video}" Icon="Video" Tag="Video" />
+            <NavigationViewItem Content="{l:L Key=Nav.Documents}" Icon="Document" Tag="Documents" />
+            <NavigationViewItem Content="{l:L Key=Nav.Text}" Icon="Edit" Tag="Text" />
+            <NavigationViewItem Content="{l:L Key=Nav.Developer}" Tag="Developer">
                 <NavigationViewItem.Icon>
                     <FontIcon Glyph="&#xE943;" />
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
-
-            <NavigationViewItem
-                Content="Converters"
-                Icon="Switch"
-                Tag="Converters" />
-
-            <NavigationViewItem
-                Content="Network"
-                Icon="Globe"
-                Tag="Network" />
+            <NavigationViewItem Content="{l:L Key=Nav.Converters}" Icon="Switch" Tag="Converters" />
+            <NavigationViewItem Content="{l:L Key=Nav.Network}" Icon="Globe" Tag="Network" />
         </NavigationView.MenuItems>
 
         <Grid>
-        <!-- Tool host / 工具页面容器 -->
-        <Frame
-            x:Name="ToolFrame"
-            Visibility="Collapsed" />
+            <!-- Tool host / 工具页面容器 -->
+            <Frame x:Name="ToolFrame" Visibility="Collapsed" />
 
-        <ScrollViewer x:Name="ShellContent">
-            <StackPanel
-                Padding="28,20,28,28"
-                Spacing="24">
+            <ScrollViewer x:Name="ShellContent">
+                <StackPanel Padding="28,20,28,28" Spacing="20">
 
-                <TextBlock
-                    x:Name="PageTitle"
-                    Text="Home"
-                    Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock x:Name="PageTitle" Style="{StaticResource TitleTextBlockStyle}" />
 
-                <StackPanel
-                    x:Name="HomeContent"
-                    Spacing="24">
-
-                    <!-- Welcome banner -->
+                    <!-- Welcome banner / 欢迎横幅 -->
                     <Border
+                        x:Name="WelcomeBanner"
                         Padding="24"
                         CornerRadius="8"
                         Background="{ThemeResource AccentFillColorDefaultBrush}">
-
                         <StackPanel Spacing="8">
                             <TextBlock
-                                Text="All your tools. All local."
+                                Text="{l:L Key=Home.BannerTitle}"
                                 FontSize="26"
                                 FontWeight="SemiBold"
                                 Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
                                 TextWrapping="Wrap" />
-
                             <TextBlock
-                                Text="Why should an offline operation require an internet connection?"
+                                Text="{l:L Key=Home.BannerSubtitle}"
                                 Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
 
-                    <!-- Quick tools -->
+                    <!-- Recent (home only) / 最近使用（仅主页） -->
                     <TextBlock
-                        Text="Quick tools"
+                        x:Name="RecentHeader"
+                        Text="{l:L Key=Home.Recent}"
                         Style="{StaticResource SubtitleTextBlockStyle}" />
 
                     <GridView
-                        x:Name="QuickTools"
+                        x:Name="RecentGrid"
                         SelectionMode="None"
                         IsItemClickEnabled="True"
-                        ItemClick="QuickTools_ItemClick">
-
-                        <GridView.ItemTemplate>
-                            <DataTemplate>
-                                <Border
-                                    Width="210"
-                                    Height="112"
-                                    Padding="16"
-                                    CornerRadius="8"
-                                    BorderThickness="1"
-                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-
-                                    <StackPanel Spacing="6">
-                                        <FontIcon
-                                            Glyph="{Binding Glyph}"
-                                            FontSize="24"
-                                            HorizontalAlignment="Left"
-                                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-
-                                        <TextBlock
-                                            Text="{Binding Name}"
-                                            FontWeight="SemiBold" />
-
-                                        <TextBlock
-                                            Text="{Binding Description}"
-                                            FontSize="12"
-                                            TextWrapping="Wrap"
-                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    </StackPanel>
-                                </Border>
-                            </DataTemplate>
-                        </GridView.ItemTemplate>
-                    </GridView>
+                        ItemClick="ToolGrid_ItemClick"
+                        RightTapped="ToolGrid_RightTapped"
+                        ItemTemplate="{StaticResource ToolCardTemplate}" />
 
                     <TextBlock
-                        Text="Recently used"
+                        x:Name="SectionHeader"
+                        Text="{l:L Key=Home.AllTools}"
                         Style="{StaticResource SubtitleTextBlockStyle}" />
 
+                    <GridView
+                        x:Name="ToolsGrid"
+                        SelectionMode="None"
+                        IsItemClickEnabled="True"
+                        ItemClick="ToolGrid_ItemClick"
+                        RightTapped="ToolGrid_RightTapped"
+                        ItemTemplate="{StaticResource ToolCardTemplate}" />
+
                     <TextBlock
-                        Text="Your recently used tools will appear here."
+                        x:Name="EmptyText"
+                        Visibility="Collapsed"
+                        TextWrapping="Wrap"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
                 </StackPanel>
-
-                <TextBlock
-                    x:Name="PlaceholderText"
-                    Text="Coming soon"
-                    Visibility="Collapsed"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-
-            </StackPanel>
-        </ScrollViewer>
+            </ScrollViewer>
         </Grid>
     </NavigationView>
 </Page>

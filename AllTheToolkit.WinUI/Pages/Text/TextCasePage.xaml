@@ -1,0 +1,53 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Text.TextCasePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <Grid Padding="28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{l:L Key=Tool.text-case.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=TextCase.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <!-- Case buttons / 转换按钮 -->
+        <StackPanel Grid.Row="1" Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="{l:L Key=TextCase.Upper}" Tag="Upper" Click="Case_Click" />
+                <Button Content="{l:L Key=TextCase.Lower}" Tag="Lower" Click="Case_Click" />
+                <Button Content="{l:L Key=TextCase.Title}" Tag="Title" Click="Case_Click" />
+                <Button Content="camelCase" Tag="Camel" Click="Case_Click" />
+                <Button Content="PascalCase" Tag="Pascal" Click="Case_Click" />
+                <Button Content="snake_case" Tag="Snake" Click="Case_Click" />
+                <Button Content="kebab-case" Tag="Kebab" Click="Case_Click" />
+                <Button Content="CONSTANT_CASE" Tag="Constant" Click="Case_Click" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="{l:L Key=Common.Copy}" Click="Copy_Click" />
+                <Button Content="{l:L Key=Common.Clear}" Click="Clear_Click" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBox
+            x:Name="TextInput"
+            Grid.Row="2"
+            AcceptsReturn="True"
+            TextWrapping="Wrap"
+            FontFamily="{StaticResource MonoFont}"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            TextChanged="Text_Changed" />
+
+        <TextBlock
+            x:Name="StatsText"
+            Grid.Row="3"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+    </Grid>
+</Page>

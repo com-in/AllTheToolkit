@@ -1,0 +1,87 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Developer.HashPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="16">
+
+            <TextBlock Text="{l:L Key=Tool.hash.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Hash.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <!-- Mode & options / 模式与选项 -->
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <RadioButtons x:Name="ModeSelector" MaxColumns="2" SelectedIndex="0" SelectionChanged="Mode_Changed">
+                    <RadioButton Content="{l:L Key=Hash.TextMode}" />
+                    <RadioButton Content="{l:L Key=Hash.FileMode}" />
+                </RadioButtons>
+
+                <CheckBox x:Name="UpperBox" Content="{l:L Key=Common.Uppercase}" VerticalAlignment="Center" Click="Option_Changed" />
+            </StackPanel>
+
+            <!-- Text input / 文本输入 -->
+            <TextBox
+                x:Name="TextInput"
+                Header="{l:L Key=Common.Input}"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                MinHeight="100"
+                FontFamily="{StaticResource MonoFont}"
+                TextChanged="TextInput_Changed" />
+
+            <!-- File input / 文件输入 -->
+            <StackPanel x:Name="FilePanel" Spacing="8" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button x:Name="PickFileButton" Content="{l:L Key=Hash.ChooseFile}" Click="PickFile_Click" />
+                    <TextBlock x:Name="FilePathText" Text="{l:L Key=Hash.NoFile}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <ProgressBar x:Name="FileProgress" Maximum="1" Visibility="Collapsed" />
+            </StackPanel>
+
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+            <!-- Results / 结果 -->
+            <TextBlock Text="{l:L Key=Common.Results}" Style="{StaticResource SubtitleTextBlockStyle}" />
+
+            <ItemsControl x:Name="ResultsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="12"
+                            Margin="0,0,0,6"
+                            CornerRadius="6"
+                            BorderThickness="1"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="{Binding Algorithm}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource MonoFont}" TextWrapping="Wrap" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Tag="{Binding Value}" Click="Copy_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}">
+                                    <FontIcon Glyph="&#xE8C8;" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Compare / 比对校验 -->
+            <TextBox
+                x:Name="CompareInput"
+                Header="{l:L Key=Hash.Compare}"
+                PlaceholderText="{l:L Key=Hash.ComparePlaceholder}"
+                FontFamily="{StaticResource MonoFont}"
+                TextChanged="Compare_Changed" />
+
+            <InfoBar x:Name="CompareBar" IsOpen="False" IsClosable="False" />
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

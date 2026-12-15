@@ -1,0 +1,104 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Converters.TimestampConverterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="16">
+
+            <TextBlock Text="{l:L Key=Tool.timestamp.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Timestamp.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <!-- Current live timestamp / 实时当前时间戳 -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{l:L Key=Timestamp.Now}" Style="{StaticResource SecondaryTextStyle}" />
+                        <TextBlock x:Name="LiveSecondsText" FontFamily="{StaticResource MonoFont}" FontSize="20" FontWeight="SemiBold" IsTextSelectionEnabled="True" />
+                        <TextBlock x:Name="LiveDateText" Style="{StaticResource SecondaryTextStyle}" IsTextSelectionEnabled="True" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button Content="{l:L Key=Common.Copy}" Click="CopyLive_Click" />
+                        <Button Content="{l:L Key=Timestamp.UseNow}" Click="UseNow_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Mode selector / 转换方向 -->
+            <RadioButtons
+                x:Name="ModeSelector"
+                MaxColumns="2"
+                SelectedIndex="0"
+                SelectionChanged="Mode_Changed">
+                <RadioButton Content="{l:L Key=Timestamp.ToDate}" />
+                <RadioButton Content="{l:L Key=Timestamp.ToTimestamp}" />
+            </RadioButtons>
+
+            <!-- Input / 输入 -->
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="180" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="MainInput"
+                    Header="{l:L Key=Timestamp.Timestamp}"
+                    FontFamily="{StaticResource MonoFont}"
+                    TextChanged="Input_Changed" />
+
+                <ComboBox
+                    x:Name="UnitSelector"
+                    Grid.Column="1"
+                    Header="{l:L Key=Common.Unit}"
+                    HorizontalAlignment="Stretch"
+                    SelectedIndex="0"
+                    SelectionChanged="Unit_Changed">
+                    <ComboBoxItem Tag="auto" Content="{l:L Key=Timestamp.Auto}" />
+                    <ComboBoxItem Tag="s" Content="{l:L Key=Timestamp.Seconds}" />
+                    <ComboBoxItem Tag="ms" Content="{l:L Key=Timestamp.Milliseconds}" />
+                </ComboBox>
+            </Grid>
+
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+            <TextBlock Text="{l:L Key=Common.Results}" Style="{StaticResource SubtitleTextBlockStyle}" />
+
+            <ItemsControl x:Name="ResultsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="12"
+                            Margin="0,0,0,6"
+                            CornerRadius="6"
+                            BorderThickness="1"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="{Binding Label}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Tag="{Binding Value}" Click="CopyResult_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}">
+                                    <FontIcon Glyph="&#xE8C8;" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

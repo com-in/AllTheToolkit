@@ -1,18 +1,19 @@
 <Page
     x:Class="AllTheToolkit.WinUI.Pages.Converters.DataUnitConverterPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
 
     <ScrollViewer>
         <StackPanel Padding="28" Spacing="16">
 
             <!-- Page header / 页面标题 -->
             <TextBlock
-                Text="Data Unit Converter"
+                Text="{l:L Key=Tool.data-unit.Name}"
                 Style="{StaticResource TitleTextBlockStyle}" />
 
             <TextBlock
-                Text="Convert data sizes and transfer rates."
+                Text="{l:L Key=DataUnit.Desc}"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
             <!-- Conversion mode / 转换模式 -->
@@ -22,8 +23,8 @@
                 SelectedIndex="0"
                 SelectionChanged="ModeSelector_SelectionChanged">
 
-                <x:String>Transfer rate</x:String>
-                <x:String>Data size</x:String>
+                <RadioButton Content="{l:L Key=DataUnit.Rate}" />
+                <RadioButton Content="{l:L Key=DataUnit.Size}" />
 
             </RadioButtons>
 
@@ -36,14 +37,14 @@
 
                 <TextBox
                     x:Name="ValueInput"
-                    Header="Value"
+                    Header="{l:L Key=Common.Value}"
                     Text="1000"
                     TextChanged="ValueInput_TextChanged" />
 
                 <ComboBox
                     x:Name="UnitSelector"
                     Grid.Column="1"
-                    Header="Unit"
+                    Header="{l:L Key=Common.Unit}"
                     HorizontalAlignment="Stretch"
                     SelectionChanged="UnitSelector_SelectionChanged" />
 
@@ -58,7 +59,7 @@
 
             <!-- Conversion results / 转换结果 -->
             <TextBlock
-                Text="Results"
+                Text="{l:L Key=Common.Results}"
                 Style="{StaticResource SubtitleTextBlockStyle}" />
 
             <ItemsControl x:Name="ResultsList">
@@ -87,6 +88,7 @@
                                 <TextBlock
                                     Grid.Column="1"
                                     Text="{Binding Value}"
+                                    FontFamily="{StaticResource MonoFont}"
                                     IsTextSelectionEnabled="True"
                                     VerticalAlignment="Center" />
 
@@ -94,7 +96,7 @@
                                     Grid.Column="2"
                                     Tag="{Binding Value}"
                                     Click="CopyButton_Click"
-                                    ToolTipService.ToolTip="Copy">
+                                    ToolTipService.ToolTip="{l:L Key=Common.Copy}">
 
                                     <FontIcon Glyph="&#xE8C8;" />
 
