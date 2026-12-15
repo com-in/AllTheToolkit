@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AllTheToolkit (Unpackaged)": {
+      "commandName": "Project"
+    },
+    "AllTheToolkit (Package)": {
+      "commandName": "MsixPackage"
+    }
+  }
+}
