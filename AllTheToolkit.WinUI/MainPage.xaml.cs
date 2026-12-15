@@ -1,6 +1,7 @@
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using AllTheToolkit.WinUI.Pages.Converters;
 
 namespace AllTheToolkit;
 
@@ -12,6 +13,10 @@ public sealed partial class MainPage : Page
 
         QuickTools.ItemsSource = new ToolItem[]
         {
+            new("Data unit converter",
+                "Convert data sizes and rates", "\uE8EF",
+                typeof(DataUnitConverterPage)),
+
             new("Image converter",
                 "Convert image formats", "\uEB9F"),
 
@@ -41,6 +46,8 @@ public sealed partial class MainPage : Page
             PlaceholderText is null)
             return;
 
+        ShowShell();
+
         if (args.IsSettingsSelected)
         {
             PageTitle.Text = "Settings";
@@ -51,6 +58,14 @@ public sealed partial class MainPage : Page
 
         if (args.SelectedItem is not NavigationViewItem item)
             return;
+
+        // Converters currently opens the data unit converter directly.
+        // 转换器分类暂时直接打开数据单位转换工具。
+        if (item.Tag?.ToString() == "Converters")
+        {
+            OpenTool(typeof(DataUnitConverterPage));
+            return;
+        }
 
         PageTitle.Text = item.Content?.ToString() ?? "";
 
@@ -72,6 +87,12 @@ public sealed partial class MainPage : Page
         if (e.ClickedItem is not ToolItem tool)
             return;
 
+        if (tool.PageType is not null)
+        {
+            OpenTool(tool.PageType);
+            return;
+        }
+
         var dialog = new ContentDialog
         {
             Title = tool.Name,
@@ -82,9 +103,32 @@ public sealed partial class MainPage : Page
 
         await dialog.ShowAsync();
     }
+
+    // Show a tool page inside the shell.
+    // 在主界面中显示工具页面。
+    private void OpenTool(Type pageType)
+    {
+        if (ToolFrame.Content?.GetType() != pageType)
+            ToolFrame.Navigate(pageType);
+
+        ShellContent.Visibility = Visibility.Collapsed;
+        ToolFrame.Visibility = Visibility.Visible;
+    }
+
+    // Return to the built-in shell content.
+    // 返回主界面内置内容。
+    private void ShowShell()
+    {
+        if (ToolFrame is null || ShellContent is null)
+            return;
+
+        ToolFrame.Visibility = Visibility.Collapsed;
+        ShellContent.Visibility = Visibility.Visible;
+    }
 }
 
 public sealed record ToolItem(
     string Name,
     string Description,
-    string Glyph);
+    string Glyph,
+    Type? PageType = null);

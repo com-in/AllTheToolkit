@@ -84,7 +84,13 @@
                 Tag="Network" />
         </NavigationView.MenuItems>
 
-        <ScrollViewer>
+        <Grid>
+        <!-- Tool host / 工具页面容器 -->
+        <Frame
+            x:Name="ToolFrame"
+            Visibility="Collapsed" />
+
+        <ScrollViewer x:Name="ShellContent">
             <StackPanel
                 Padding="28,20,28,28"
                 Spacing="24">
@@ -181,5 +187,6 @@
 
             </StackPanel>
         </ScrollViewer>
+        </Grid>
     </NavigationView>
 </Page>
