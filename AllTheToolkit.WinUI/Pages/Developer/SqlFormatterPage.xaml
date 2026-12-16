@@ -1,0 +1,37 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Developer.SqlFormatterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Formats or minifies SQL queries locally. / 在本地格式化或压缩 SQL 查询语句。 -->
+
+    <Grid Padding="28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{l:L Key=Tool.sql-format.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Sql.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+            <Button Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Json.Format}" Click="Format_Click" />
+            <Button Content="{l:L Key=Json.Minify}" Click="Minify_Click" />
+            <Button Content="{l:L Key=Common.Copy}" Click="Copy_Click" />
+            <Button Content="{l:L Key=Common.Clear}" Click="Clear_Click" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="InputBox" Header="{l:L Key=Common.Input}" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+            <TextBox x:Name="OutputBox" Grid.Column="1" Header="{l:L Key=Common.Output}" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        </Grid>
+    </Grid>
+</Page>

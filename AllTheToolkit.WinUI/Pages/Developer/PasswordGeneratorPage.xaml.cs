@@ -7,6 +7,10 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 
 namespace AllTheToolkit.WinUI.Pages.Developer;
 
+/// <summary>
+/// Generates cryptographically secure random passwords with entropy display.
+/// 基于加密安全随机源生成高强度密码并估算熵强度。
+/// </summary>
 public sealed partial class PasswordGeneratorPage : Page
 {
     private bool _initialized;
@@ -64,6 +68,10 @@ public sealed partial class PasswordGeneratorPage : Page
 
         EntropyText.Text = Loc.Format("Password.Entropy", level, bits);
     }
+
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
 
     private void Copy_Click(object sender, RoutedEventArgs e)
     {

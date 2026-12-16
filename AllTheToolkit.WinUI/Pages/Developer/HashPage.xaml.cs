@@ -7,6 +7,10 @@ using Windows.Storage.Pickers;
 
 namespace AllTheToolkit.WinUI.Pages.Developer;
 
+/// <summary>
+/// Computes MD5 and SHA checksums for text or local files with comparison.
+/// 计算文本或本地文件的 MD5/SHA 系列校验值并支持比对。
+/// </summary>
 public sealed partial class HashPage : Page
 {
     private bool _initialized;
@@ -64,6 +68,10 @@ public sealed partial class HashPage : Page
     {
         SetResults(HashCalculator.ComputeText(TextInput.Text, UpperBox.IsChecked == true));
     }
+
+    // Open file picker to choose an input file.
+
+    // 打开文件选择器以选取输入文件。
 
     private async void PickFile_Click(object sender, RoutedEventArgs e)
     {
@@ -160,6 +168,10 @@ public sealed partial class HashPage : Page
 
         CompareBar.IsOpen = true;
     }
+
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
 
     private void Copy_Click(object sender, RoutedEventArgs e)
     {

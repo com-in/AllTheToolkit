@@ -5,6 +5,10 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace AllTheToolkit.WinUI.Pages.Developer;
 
+/// <summary>
+/// Generates random (v4) or time-ordered (v7) GUIDs/UUIDs.
+/// 批量生成随机（v4）或按时间排序（v7）的 GUID/UUID。
+/// </summary>
 public sealed partial class GuidGeneratorPage : Page
 {
     public GuidGeneratorPage()
@@ -28,6 +32,10 @@ public sealed partial class GuidGeneratorPage : Page
 
     private void Generate_Click(object sender, RoutedEventArgs e) => Generate();
     private void Option_Changed(object sender, RoutedEventArgs e) => Generate();
+
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
 
     private void Copy_Click(object sender, RoutedEventArgs e)
     {

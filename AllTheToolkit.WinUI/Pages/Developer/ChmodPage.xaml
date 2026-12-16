@@ -1,0 +1,94 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Developer.ChmodPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Calculates Unix file permissions in octal and symbolic notation. / 计算 Unix 文件权限的八进制与符号表示形式。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.chmod.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Chmod.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{l:L Key=Chmod.Owner}" FontWeight="SemiBold" />
+                            <CheckBox x:Name="OR" Content="{l:L Key=Chmod.Read}" IsChecked="True" Click="Check_Changed" />
+                            <CheckBox x:Name="OW" Content="{l:L Key=Chmod.Write}" IsChecked="True" Click="Check_Changed" />
+                            <CheckBox x:Name="OX" Content="{l:L Key=Chmod.Exec}" IsChecked="True" Click="Check_Changed" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{l:L Key=Chmod.Group}" FontWeight="SemiBold" />
+                            <CheckBox x:Name="GR" Content="{l:L Key=Chmod.Read}" IsChecked="True" Click="Check_Changed" />
+                            <CheckBox x:Name="GW" Content="{l:L Key=Chmod.Write}" Click="Check_Changed" />
+                            <CheckBox x:Name="GX" Content="{l:L Key=Chmod.Exec}" IsChecked="True" Click="Check_Changed" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{l:L Key=Chmod.Other}" FontWeight="SemiBold" />
+                            <CheckBox x:Name="TR" Content="{l:L Key=Chmod.Read}" IsChecked="True" Click="Check_Changed" />
+                            <CheckBox x:Name="TW" Content="{l:L Key=Chmod.Write}" Click="Check_Changed" />
+                            <CheckBox x:Name="TX" Content="{l:L Key=Chmod.Exec}" IsChecked="True" Click="Check_Changed" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{l:L Key=Chmod.Octal}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="OctalText" Grid.Column="1" FontFamily="{StaticResource MonoFont}" FontSize="18" FontWeight="SemiBold" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Click="CopyOctal_Click"><FontIcon Glyph="&#xE8C8;" /></Button>
+                        </Grid>
+
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{l:L Key=Chmod.Symbolic}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="SymText" Grid.Column="1" FontFamily="{StaticResource MonoFont}" FontSize="18" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Click="CopySym_Click"><FontIcon Glyph="&#xE8C8;" /></Button>
+                        </Grid>
+
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{l:L Key=Chmod.Command}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Name="CmdText" Grid.Column="1" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Click="CopyCmd_Click"><FontIcon Glyph="&#xE8C8;" /></Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

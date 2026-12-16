@@ -1,0 +1,48 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Image.ImageInfoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Inspects local image dimensions, DPI, format and EXIF metadata. / 查看本地图像的分辨率、DPI、像素格式与 EXIF 元数据。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="920" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.image-info.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=ImgInfo.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Media.ChooseInput}" Click="PickFile_Click" />
+                    <TextBlock x:Name="FilePathText" Text="{l:L Key=Media.NoFile}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+                <ItemsControl x:Name="InfoList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" Margin="0,0,0,6" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <Button Grid.Column="2" Tag="{Binding Value}" Click="Copy_Click"><FontIcon Glyph="&#xE8C8;" /></Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

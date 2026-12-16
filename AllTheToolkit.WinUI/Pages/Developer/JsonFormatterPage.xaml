@@ -33,7 +33,7 @@
 
         <InfoBar x:Name="StatusBar" Grid.Row="2" IsOpen="False" IsClosable="False" />
 
-        <!-- Input / Output side by side -->
+        <!-- Input / Output side by side / 左右分栏输入与输出 -->
         <Grid Grid.Row="3" ColumnSpacing="14">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />

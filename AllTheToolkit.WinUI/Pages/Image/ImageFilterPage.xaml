@@ -1,0 +1,42 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Image.ImageFilterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Local image color filter tool / 本地图像色彩滤镜页面 -->
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.image-filter.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=ImgFilter.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Content="{l:L Key=Media.ChooseInput}" Click="PickFile_Click" />
+                    <TextBlock x:Name="FilePathText" Text="{l:L Key=Media.NoFile}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <ComboBox x:Name="FilterBox" Header="{l:L Key=ImgFilter.Preset}" SelectedIndex="0" MinWidth="220">
+                    <ComboBoxItem Tag="grayscale" Content="{l:L Key=ImgFilter.Grayscale}" />
+                    <ComboBoxItem Tag="sepia" Content="{l:L Key=ImgFilter.Sepia}" />
+                    <ComboBoxItem Tag="invert" Content="{l:L Key=ImgFilter.Invert}" />
+                    <ComboBoxItem Tag="bright" Content="{l:L Key=ImgFilter.Brighten}" />
+                    <ComboBoxItem Tag="dark" Content="{l:L Key=ImgFilter.Darken}" />
+                </ComboBox>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button x:Name="ApplyButton" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=ImgFilter.Apply}" Click="Apply_Click" IsEnabled="False" />
+                    <Button x:Name="OpenFolderButton" Content="{l:L Key=Media.OpenOutputFolder}" Click="OpenFolder_Click" Visibility="Collapsed" />
+                </StackPanel>
+
+                <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" />
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False" />
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

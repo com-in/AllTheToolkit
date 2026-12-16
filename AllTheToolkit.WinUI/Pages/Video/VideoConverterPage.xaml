@@ -1,0 +1,64 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Video.VideoConverterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Converts local video formats or extracts audio via FFmpeg. / 使用本地 FFmpeg 转换视频格式或提取音频。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.video-convert.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Video.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <InfoBar x:Name="MissingBar" Severity="Warning" Message="{l:L Key=Media.FfmpegMissing}" IsClosable="False" IsOpen="False" />
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Content="{l:L Key=Media.ChooseInput}" Click="PickFile_Click" />
+                    <TextBlock x:Name="FilePathText" Text="{l:L Key=Media.NoFile}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <ComboBox x:Name="FormatBox" Header="{l:L Key=Media.Format}" SelectedIndex="0" MinWidth="160">
+                        <ComboBoxItem Tag="mp4" Content="MP4 (H.264)" />
+                        <ComboBoxItem Tag="mkv" Content="MKV" />
+                        <ComboBoxItem Tag="webm" Content="WebM" />
+                        <ComboBoxItem Tag="mov" Content="MOV" />
+                        <ComboBoxItem Tag="gif" Content="GIF" />
+                        <ComboBoxItem Tag="mp3" Content="MP3 (Audio only)" />
+                    </ComboBox>
+
+                    <ComboBox x:Name="QualityBox" Header="{l:L Key=Video.Quality}" SelectedIndex="1" MinWidth="180">
+                        <ComboBoxItem Tag="18" Content="{l:L Key=Video.High}" />
+                        <ComboBoxItem Tag="23" Content="{l:L Key=Video.Medium}" />
+                        <ComboBoxItem Tag="28" Content="{l:L Key=Video.Small}" />
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button x:Name="ConvertButton" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Media.Convert}" Click="Convert_Click" IsEnabled="False" />
+                    <Button x:Name="OpenFolderButton" Content="{l:L Key=Media.OpenOutputFolder}" Click="OpenFolder_Click" Visibility="Collapsed" />
+                </StackPanel>
+
+                <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" />
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False" />
+
+                <TextBox
+                    x:Name="LogBox"
+                    Header="{l:L Key=Media.Log}"
+                    IsReadOnly="True"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap"
+                    Height="180"
+                    FontFamily="{StaticResource MonoFont}"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto" />
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

@@ -7,6 +7,10 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace AllTheToolkit.WinUI.Pages.Developer;
 
+/// <summary>
+/// Formats, minifies and validates JSON text locally.
+/// 在本地格式化、压缩并校验 JSON 文本。
+/// </summary>
 public sealed partial class JsonFormatterPage : Page
 {
     public JsonFormatterPage()
@@ -59,10 +63,18 @@ public sealed partial class JsonFormatterPage : Page
         StatusBar.IsOpen = true;
     }
 
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
+
     private void Copy_Click(object sender, RoutedEventArgs e)
     {
         UiHelpers.Copy(OutputBox.Text, sender as FrameworkElement);
     }
+
+    // Clear input, output and status messages.
+
+    // 清空输入、输出与状态提示。
 
     private void Clear_Click(object sender, RoutedEventArgs e)
     {

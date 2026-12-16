@@ -12,6 +12,9 @@ public sealed partial class MainPage : Page
     // Current shell section (nav tag), used to refresh after favorites change.
     // 当前主界面分区（导航标签），用于收藏变化后刷新。
     private string _section = "Home";
+    private List<ToolInfo> _currentTools = new();
+    private int _shownCount;
+    private const int PageSize = 60;
 
     public MainPage() : this(false)
     {
@@ -91,13 +94,15 @@ public sealed partial class MainPage : Page
 
         var recent = settings.Recent.Select(ToolRegistry.Find).OfType<ToolInfo>().ToList();
 
-        PageTitle.Text = Loc.Get("Nav." + tag);
+        var list = tools.ToList();
+        PageTitle.Text = isHome ? Loc.Get("Nav.Home") : $"{Loc.Get("Nav." + tag)} ({list.Count})";
         WelcomeBanner.Visibility = Show(isHome && settings.ShowWelcomeBanner);
         RecentHeader.Visibility = RecentGrid.Visibility = Show(isHome && recent.Count > 0);
         RecentGrid.ItemsSource = isHome ? recent : null;
+        SectionHeader.Text = Loc.Format("Home.AllTools", list.Count);
         SectionHeader.Visibility = Show(isHome);
 
-        SetTools(tools.ToList(), tag switch
+        SetTools(list, tag switch
         {
             "Favorites" => "Empty.Favorites",
             "Recent" => "Empty.Recent",
@@ -110,20 +115,38 @@ public sealed partial class MainPage : Page
         _section = "Search";
         ShowShell();
 
-        PageTitle.Text = Loc.Format("Search.Results", query.Trim());
+        var results = ToolRegistry.Search(query).ToList();
+        PageTitle.Text = $"{Loc.Format("Search.Results", query.Trim())} ({results.Count})";
         WelcomeBanner.Visibility = Visibility.Collapsed;
         RecentHeader.Visibility = RecentGrid.Visibility = Visibility.Collapsed;
         SectionHeader.Visibility = Visibility.Collapsed;
 
-        SetTools(ToolRegistry.Search(query).ToList(), "Empty.Search");
+        SetTools(results, "Empty.Search");
         RootNavigation.SelectedItem = null;
     }
 
     private void SetTools(List<ToolInfo> tools, string emptyKey)
     {
-        ToolsGrid.ItemsSource = tools;
+        _currentTools = tools;
+        _shownCount = Math.Min(PageSize, tools.Count);
+        RefreshPagedTools();
         EmptyText.Text = Loc.Get(emptyKey);
         EmptyText.Visibility = Show(tools.Count == 0);
+    }
+
+    private void RefreshPagedTools()
+    {
+        ToolsGrid.ItemsSource = _currentTools.Take(_shownCount).ToList();
+        int remaining = _currentTools.Count - _shownCount;
+        LoadMoreButton.Visibility = Show(remaining > 0);
+        if (remaining > 0)
+            LoadMoreButton.Content = Loc.Format("Home.LoadMore", remaining);
+    }
+
+    private void LoadMore_Click(object sender, RoutedEventArgs e)
+    {
+        _shownCount = Math.Min(_currentTools.Count, _shownCount + PageSize);
+        RefreshPagedTools();
     }
 
     private static Visibility Show(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
@@ -191,17 +214,17 @@ public sealed partial class MainPage : Page
         }
 
         SettingsService.AddRecent(tool.Id);
-        ShowInFrame(tool.PageType);
+        ShowInFrame(tool.PageType, tool.Spec);
     }
 
     private void OpenSettings() => ShowInFrame(typeof(SettingsPage));
 
     // Show a page inside the shell.
     // 在主界面中显示页面。
-    private void ShowInFrame(Type pageType)
+    private void ShowInFrame(Type pageType, object? parameter = null)
     {
-        if (ToolFrame.Content?.GetType() != pageType)
-            ToolFrame.Navigate(pageType);
+        if (parameter is not null || ToolFrame.Content?.GetType() != pageType)
+            ToolFrame.Navigate(pageType, parameter);
 
         ShellContent.Visibility = Visibility.Collapsed;
         ToolFrame.Visibility = Visibility.Visible;
@@ -220,7 +243,7 @@ public sealed partial class MainPage : Page
     private void SearchBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
     {
         if (args.Reason == AutoSuggestionBoxTextChangeReason.UserInput)
-            sender.ItemsSource = ToolRegistry.Search(sender.Text).ToList();
+            sender.ItemsSource = ToolRegistry.Search(sender.Text).Take(15).ToList();
     }
 
     private void SearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)

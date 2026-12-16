@@ -1,0 +1,44 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Audio.AudioMergePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Multi-file audio merger using FFmpeg / 基于 FFmpeg 的多音频拼接页面 -->
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.audio-merge.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=AudioMerge.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <InfoBar x:Name="MissingBar" Severity="Warning" Message="{l:L Key=Media.FfmpegMissing}" IsClosable="False" IsOpen="False" />
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="{l:L Key=AudioMerge.AddFiles}" Click="AddFiles_Click" />
+                    <Button Content="{l:L Key=Common.Clear}" Click="Clear_Click" />
+                    <Button x:Name="MergeButton" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=AudioMerge.Merge}" Click="Merge_Click" IsEnabled="False" />
+                    <Button x:Name="OpenFolderButton" Content="{l:L Key=Media.OpenOutputFolder}" Click="OpenFolder_Click" Visibility="Collapsed" />
+                </StackPanel>
+
+                <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" />
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False" />
+
+                <!-- Queued audio files / 待合并音频列表 -->
+                <ItemsControl x:Name="FilesList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,0,0,4" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <TextBlock Text="{Binding}" FontFamily="{StaticResource MonoFont}" TextTrimming="CharacterEllipsis" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

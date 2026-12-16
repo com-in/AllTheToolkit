@@ -1,0 +1,51 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Image.ImageCropPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Local image cropper / 本地图像裁剪页面 -->
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <!-- Page header / 页面标题 -->
+                <TextBlock Text="{l:L Key=Tool.image-crop.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=ImgCrop.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <!-- File selector / 文件选择 -->
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Content="{l:L Key=Media.ChooseInput}" Click="PickFile_Click" />
+                    <TextBlock x:Name="FileInfoText" Text="{l:L Key=Media.NoFile}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <!-- Crop rectangle coordinates / 裁剪区域坐标 -->
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <NumberBox x:Name="XBox" Header="X (px)" Value="0" Minimum="0" SpinButtonPlacementMode="Compact" />
+                    <NumberBox x:Name="YBox" Grid.Column="1" Header="Y (px)" Value="0" Minimum="0" SpinButtonPlacementMode="Compact" />
+                    <NumberBox x:Name="WBox" Grid.Column="2" Header="{l:L Key=ImgCrop.Width}" Value="512" Minimum="1" SpinButtonPlacementMode="Compact" />
+                    <NumberBox x:Name="HBox" Grid.Column="3" Header="{l:L Key=ImgCrop.Height}" Value="512" Minimum="1" SpinButtonPlacementMode="Compact" />
+                </Grid>
+
+                <!-- Action buttons / 操作按钮 -->
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button x:Name="CropButton" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=ImgCrop.Apply}" Click="Crop_Click" IsEnabled="False" />
+                    <Button x:Name="OpenFolderButton" Content="{l:L Key=Media.OpenOutputFolder}" Click="OpenFolder_Click" Visibility="Collapsed" />
+                </StackPanel>
+
+                <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" />
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False" />
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,59 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Developer.UrlCodecPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Encodes/decodes URL strings and parses query string parameters. / 编解码 URL 字符串并解析查询参数列表。 -->
+
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="14">
+
+            <TextBlock Text="{l:L Key=Tool.url-codec.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Url.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <RadioButtons x:Name="ModeSelector" MaxColumns="2" SelectedIndex="0" SelectionChanged="Changed">
+                    <RadioButton Content="{l:L Key=Url.Encode}" />
+                    <RadioButton Content="{l:L Key=Url.Decode}" />
+                </RadioButtons>
+
+                <Button Content="{l:L Key=Common.Swap}" Click="Swap_Click" VerticalAlignment="Center" />
+                <Button Content="{l:L Key=Common.Copy}" Click="Copy_Click" VerticalAlignment="Center" />
+                <Button Content="{l:L Key=Common.Clear}" Click="Clear_Click" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="InputBox" Header="{l:L Key=Common.Input}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="120" FontFamily="{StaticResource MonoFont}" TextChanged="Input_Changed" />
+                <TextBox x:Name="OutputBox" Grid.Column="1" Header="{l:L Key=Common.Output}" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" MinHeight="120" FontFamily="{StaticResource MonoFont}" />
+            </Grid>
+
+            <TextBlock x:Name="ParamsHeader" Text="{l:L Key=Url.Params}" Style="{StaticResource SubtitleTextBlockStyle}" Visibility="Collapsed" />
+
+            <ItemsControl x:Name="ParamsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,0,0,4" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Key}" FontWeight="SemiBold" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" />
+                                <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

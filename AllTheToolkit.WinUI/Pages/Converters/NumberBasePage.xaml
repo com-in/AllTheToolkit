@@ -1,0 +1,60 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Converters.NumberBasePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Converts arbitrary-size integers between binary, octal, decimal and hex. / 在二、八、十、十六进制之间实时转换任意大小整数。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.number-base.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Base.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="DecBox" Header="{l:L Key=Base.Dec}" FontFamily="{StaticResource MonoFont}" Tag="10" TextChanged="Box_Changed" />
+                    <Button Grid.Column="1" VerticalAlignment="Bottom" Click="CopyDec_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}"><FontIcon Glyph="&#xE8C8;" /></Button>
+                </Grid>
+
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="HexBox" Header="{l:L Key=Base.Hex}" FontFamily="{StaticResource MonoFont}" Tag="16" TextChanged="Box_Changed" />
+                    <Button Grid.Column="1" VerticalAlignment="Bottom" Click="CopyHex_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}"><FontIcon Glyph="&#xE8C8;" /></Button>
+                </Grid>
+
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="OctBox" Header="{l:L Key=Base.Oct}" FontFamily="{StaticResource MonoFont}" Tag="8" TextChanged="Box_Changed" />
+                    <Button Grid.Column="1" VerticalAlignment="Bottom" Click="CopyOct_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}"><FontIcon Glyph="&#xE8C8;" /></Button>
+                </Grid>
+
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="BinBox" Header="{l:L Key=Base.Bin}" FontFamily="{StaticResource MonoFont}" Tag="2" TextChanged="Box_Changed" />
+                    <Button Grid.Column="1" VerticalAlignment="Bottom" Click="CopyBin_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}"><FontIcon Glyph="&#xE8C8;" /></Button>
+                </Grid>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

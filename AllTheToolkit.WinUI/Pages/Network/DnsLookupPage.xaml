@@ -1,0 +1,52 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Network.DnsLookupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Resolves hostnames to IPv4/IPv6 addresses using local DNS. / 使用本地 DNS 解析域名对应的 IPv4/IPv6 地址。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.dns-lookup.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Dns.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="HostBox" Header="{l:L Key=Dns.Query}" Text="localhost" FontFamily="{StaticResource MonoFont}" />
+                    <Button x:Name="LookupButton" Grid.Column="1" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Dns.Lookup}" VerticalAlignment="Bottom" Click="Lookup_Click" />
+                </Grid>
+
+                <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+                <ItemsControl x:Name="ResultsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" Margin="0,0,0,6" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Type}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
+                                    <Button Grid.Column="2" Tag="{Binding Value}" Click="Copy_Click"><FontIcon Glyph="&#xE8C8;" /></Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

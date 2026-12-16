@@ -1,0 +1,47 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Network.SubnetCalculatorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Calculates IPv4 CIDR network range, masks and host counts. / 根据 IPv4 CIDR 计算网段、掩码、广播地址与主机数。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.subnet.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Subnet.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <TextBox x:Name="CidrInput" Header="{l:L Key=Subnet.Cidr}" FontFamily="{StaticResource MonoFont}" TextChanged="Input_Changed" />
+
+                <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+                <ItemsControl x:Name="ResultsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" Margin="0,0,0,6" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" VerticalAlignment="Center" />
+                                    <Button Grid.Column="2" Tag="{Binding Value}" Click="Copy_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}">
+                                        <FontIcon Glyph="&#xE8C8;" />
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

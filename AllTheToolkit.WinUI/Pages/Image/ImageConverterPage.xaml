@@ -1,0 +1,52 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Image.ImageConverterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Converts local images between formats with optional resize and quality. / 在本地转换图像格式，支持尺寸缩放与 JPEG 质量调节。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.image-convert.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Image.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Content="{l:L Key=Media.ChooseInput}" Click="PickFile_Click" />
+                    <TextBlock x:Name="FilePathText" Text="{l:L Key=Media.NoFile}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <ComboBox x:Name="FormatBox" Header="{l:L Key=Media.Format}" SelectedIndex="0" MinWidth="140" SelectionChanged="Format_Changed">
+                        <ComboBoxItem Tag="png" Content="PNG" />
+                        <ComboBoxItem Tag="jpg" Content="JPEG" />
+                        <ComboBoxItem Tag="bmp" Content="BMP" />
+                        <ComboBoxItem Tag="gif" Content="GIF" />
+                        <ComboBoxItem Tag="tiff" Content="TIFF" />
+                    </ComboBox>
+
+                    <NumberBox x:Name="MaxWidthBox" Header="{l:L Key=Image.MaxWidth}" Value="0" Minimum="0" Maximum="16384" SpinButtonPlacementMode="Compact" Width="220" />
+                </StackPanel>
+
+                <StackPanel x:Name="QualityPanel" Spacing="4" Visibility="Collapsed">
+                    <TextBlock x:Name="QualityLabel" />
+                    <Slider x:Name="QualitySlider" Minimum="10" Maximum="100" Value="90" ValueChanged="Quality_Changed" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button x:Name="ConvertButton" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Media.Convert}" Click="Convert_Click" IsEnabled="False" />
+                    <Button x:Name="OpenFolderButton" Content="{l:L Key=Media.OpenOutputFolder}" Click="OpenFolder_Click" Visibility="Collapsed" />
+                </StackPanel>
+
+                <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" />
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False" />
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

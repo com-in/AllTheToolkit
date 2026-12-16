@@ -1,0 +1,45 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Developer.CronParserPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Parses 5-field cron expressions and previews upcoming run times. / 解析 5 段 Cron 表达式并预览未来触发时间。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.cron.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Cron.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <TextBox x:Name="ExprInput" Header="{l:L Key=Cron.Expr}" FontFamily="{StaticResource MonoFont}" TextChanged="Changed" />
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="*/5 * * * *" Tag="*/5 * * * *" Click="Preset_Click" />
+                    <Button Content="0 9 * * 1-5" Tag="0 9 * * 1-5" Click="Preset_Click" />
+                    <Button Content="0 0 * * *" Tag="0 0 * * *" Click="Preset_Click" />
+                    <Button Content="30 2 1 * *" Tag="30 2 1 * *" Click="Preset_Click" />
+                </StackPanel>
+
+                <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+                <TextBlock Text="{l:L Key=Cron.NextRuns}" Style="{StaticResource SubtitleTextBlockStyle}" />
+
+                <ItemsControl x:Name="RunsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,0,0,4" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <TextBlock Text="{Binding}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,36 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Image.ImageBase64Page"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Local image to Base64 / Data URI encoder / 本地图像转 Base64 与 Data URI -->
+    <Grid Padding="28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{l:L Key=Tool.image-base64.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=ImgB64.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+            <Button Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Media.ChooseInput}" Click="PickFile_Click" />
+            <CheckBox x:Name="DataUriBox" Content="{l:L Key=ImgB64.DataUri}" IsChecked="True" VerticalAlignment="Center" Click="Option_Changed" />
+            <Button Content="{l:L Key=Common.Copy}" Click="Copy_Click" />
+            <TextBlock x:Name="MetaText" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <TextBox
+            x:Name="OutputBox"
+            Grid.Row="2"
+            AcceptsReturn="True"
+            IsReadOnly="True"
+            TextWrapping="Wrap"
+            FontFamily="{StaticResource MonoFont}"
+            ScrollViewer.VerticalScrollBarVisibility="Auto" />
+    </Grid>
+</Page>

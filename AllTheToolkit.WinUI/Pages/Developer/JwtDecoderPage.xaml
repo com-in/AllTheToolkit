@@ -1,0 +1,45 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Developer.JwtDecoderPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Decodes JWT header and payload locally and checks expiration. / 在本地解析 JWT 头部与载荷并检查过期时间。 -->
+
+    <Grid Padding="28" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{l:L Key=Tool.jwt.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Jwt.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <TextBox
+            x:Name="TokenInput"
+            Grid.Row="1"
+            Header="{l:L Key=Jwt.Token}"
+            AcceptsReturn="True"
+            TextWrapping="Wrap"
+            Height="90"
+            FontFamily="{StaticResource MonoFont}"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            TextChanged="Token_Changed" />
+
+        <InfoBar x:Name="StatusBar" Grid.Row="2" IsOpen="False" IsClosable="False" />
+
+        <Grid Grid.Row="3" ColumnSpacing="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="HeaderBox" Header="{l:L Key=Jwt.Header}" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+            <TextBox x:Name="PayloadBox" Grid.Column="1" Header="{l:L Key=Jwt.Payload}" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        </Grid>
+    </Grid>
+</Page>

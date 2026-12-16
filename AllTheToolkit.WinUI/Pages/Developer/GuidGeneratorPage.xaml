@@ -4,6 +4,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:l="using:AllTheToolkit.WinUI.Localization">
 
+    <!-- Generates random (v4) or time-ordered (v7) GUIDs/UUIDs. / 批量生成随机（v4）或按时间排序（v7）的 GUID/UUID。 -->
+
     <Grid Padding="28" RowSpacing="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />

@@ -1,0 +1,58 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Text.RegexTesterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Tests regular expressions with flags, match listing and replacement. / 测试正则表达式、列出匹配项并执行文本替换。 -->
+
+    <ScrollViewer>
+        <StackPanel Padding="28" Spacing="14">
+
+            <TextBlock Text="{l:L Key=Tool.regex.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Regex.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="PatternBox" Header="{l:L Key=Regex.Pattern}" FontFamily="{StaticResource MonoFont}" TextChanged="Changed" />
+                <TextBox x:Name="ReplaceBox" Grid.Column="1" Header="{l:L Key=Regex.Replacement}" FontFamily="{StaticResource MonoFont}" TextChanged="Changed" />
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <CheckBox x:Name="IgnoreCaseBox" Content="{l:L Key=Regex.IgnoreCase}" Click="Option_Changed" />
+                <CheckBox x:Name="MultilineBox" Content="{l:L Key=Regex.Multiline}" IsChecked="True" Click="Option_Changed" />
+                <CheckBox x:Name="SinglelineBox" Content="{l:L Key=Regex.Singleline}" Click="Option_Changed" />
+            </StackPanel>
+
+            <InfoBar x:Name="ErrorBar" Severity="Error" IsOpen="False" IsClosable="False" />
+
+            <TextBox x:Name="InputBox" Header="{l:L Key=Common.Input}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="120" FontFamily="{StaticResource MonoFont}" TextChanged="Changed" />
+
+            <TextBlock x:Name="MatchesHeader" Style="{StaticResource SubtitleTextBlockStyle}" />
+
+            <ItemsControl x:Name="MatchesList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,0,0,4" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Position}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontFamily="{StaticResource MonoFont}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBox x:Name="ReplacedBox" Header="{l:L Key=Regex.Replaced}" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" MinHeight="100" FontFamily="{StaticResource MonoFont}" Visibility="Collapsed" />
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,60 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Network.NetworkInfoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="960" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.net-info.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Net.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <!-- TCP Port Tester / TCP 端口测试 -->
+                <TextBlock Text="{l:L Key=Net.PortTest}" Style="{StaticResource SubtitleTextBlockStyle}" />
+
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="HostBox" Header="{l:L Key=Net.Host}" Text="127.0.0.1" FontFamily="{StaticResource MonoFont}" />
+                    <NumberBox x:Name="PortBox" Grid.Column="1" Header="{l:L Key=Net.Port}" Value="80" Minimum="1" Maximum="65535" SpinButtonPlacementMode="Compact" />
+                    <Button x:Name="TestButton" Grid.Column="2" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Net.Test}" VerticalAlignment="Bottom" Click="TestPort_Click" />
+                </Grid>
+
+                <InfoBar x:Name="PortResultBar" IsOpen="False" IsClosable="False" />
+
+                <!-- Local Interfaces / 本机网卡 -->
+                <Grid Margin="0,8,0,0">
+                    <TextBlock Text="{l:L Key=Net.Interfaces}" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+                    <Button Content="{l:L Key=Net.Refresh}" HorizontalAlignment="Right" Click="Refresh_Click" />
+                </Grid>
+
+                <ItemsControl x:Name="InterfacesList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,8">
+                                <StackPanel Spacing="4">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Status}" Style="{StaticResource SecondaryTextStyle}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Addresses}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Mac}" Style="{StaticResource SecondaryTextStyle}" FontFamily="{StaticResource MonoFont}" IsTextSelectionEnabled="True" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

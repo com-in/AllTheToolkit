@@ -6,6 +6,10 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace AllTheToolkit.WinUI.Pages.Developer;
 
+/// <summary>
+/// Encodes UTF-8 text to Base64 or decodes Base64 back to text.
+/// 将 UTF-8 文本编码为 Base64 或解码还原为文本。
+/// </summary>
 public sealed partial class Base64Page : Page
 {
     private bool _initialized;
@@ -48,6 +52,10 @@ public sealed partial class Base64Page : Page
         }
     }
 
+    // Swap input and output and toggle conversion direction.
+
+    // 交换输入输出并切换转换方向。
+
     private void Swap_Click(object sender, RoutedEventArgs e)
     {
         string output = OutputBox.Text;
@@ -55,10 +63,18 @@ public sealed partial class Base64Page : Page
         InputBox.Text = output;
     }
 
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
+
     private void Copy_Click(object sender, RoutedEventArgs e)
     {
         UiHelpers.Copy(OutputBox.Text, sender as FrameworkElement);
     }
+
+    // Clear input, output and status messages.
+
+    // 清空输入、输出与状态提示。
 
     private void Clear_Click(object sender, RoutedEventArgs e)
     {

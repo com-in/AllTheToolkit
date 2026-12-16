@@ -137,6 +137,12 @@
                         RightTapped="ToolGrid_RightTapped"
                         ItemTemplate="{StaticResource ToolCardTemplate}" />
 
+                    <Button
+                        x:Name="LoadMoreButton"
+                        Visibility="Collapsed"
+                        HorizontalAlignment="Left"
+                        Click="LoadMore_Click" />
+
                     <TextBlock
                         x:Name="EmptyText"
                         Visibility="Collapsed"

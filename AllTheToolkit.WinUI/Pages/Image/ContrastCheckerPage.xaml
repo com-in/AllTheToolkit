@@ -1,0 +1,59 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Image.ContrastCheckerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.contrast.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Contrast.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="FgBox" Header="{l:L Key=Contrast.Fg}" Text="#111827" FontFamily="{StaticResource MonoFont}" TextChanged="Changed" />
+                    <TextBox x:Name="BgBox" Grid.Column="1" Header="{l:L Key=Contrast.Bg}" Text="#FFFFFF" FontFamily="{StaticResource MonoFont}" TextChanged="Changed" />
+                    <Button Grid.Column="2" Content="{l:L Key=Common.Swap}" VerticalAlignment="Bottom" Click="Swap_Click" />
+                </Grid>
+
+                <!-- Live preview / 实时预览 -->
+                <Border x:Name="PreviewCard" Padding="24" CornerRadius="8" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="PreviewLarge" Text="{l:L Key=Contrast.Sample}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock x:Name="PreviewNormal" Text="{l:L Key=Contrast.Sample}" FontSize="14" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="RatioText" Style="{StaticResource SubtitleTextBlockStyle}" />
+
+                <ItemsControl x:Name="BadgesList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" Margin="0,0,0,6" CornerRadius="6" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Rule}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Result}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

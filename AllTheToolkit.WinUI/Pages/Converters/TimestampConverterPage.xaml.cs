@@ -7,6 +7,10 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace AllTheToolkit.WinUI.Pages.Converters;
 
+/// <summary>
+/// Converts between Unix timestamps and readable local/UTC dates.
+/// 在 Unix 时间戳与可读的本地/UTC 日期之间转换。
+/// </summary>
 public sealed partial class TimestampConverterPage : Page
 {
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -34,6 +38,10 @@ public sealed partial class TimestampConverterPage : Page
         LiveSecondsText.Text = now.ToUnixTimeSeconds().ToString();
         LiveDateText.Text = now.ToString("yyyy-MM-dd HH:mm:ss zzz", CultureInfo.InvariantCulture);
     }
+
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
 
     private void CopyLive_Click(object sender, RoutedEventArgs e)
     {
@@ -162,6 +170,10 @@ public sealed partial class TimestampConverterPage : Page
         ErrorBar.Message = message;
         ErrorBar.IsOpen = true;
     }
+
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
 
     private void CopyResult_Click(object sender, RoutedEventArgs e)
     {

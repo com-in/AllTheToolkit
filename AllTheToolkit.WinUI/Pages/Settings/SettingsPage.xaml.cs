@@ -1,5 +1,8 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using AllTheToolkit.WinUI.Localization;
 using AllTheToolkit.WinUI.Services;
 using Microsoft.UI.Xaml;
@@ -12,11 +15,23 @@ public sealed partial class SettingsPage : Page
     // Suppress change handlers while loading values.
     // 加载数值期间屏蔽变更事件。
     private bool _loading = true;
+    private readonly ObservableCollection<DependencyItem> _dependencies = new();
 
     public SettingsPage()
     {
         InitializeComponent();
         LoadValues();
+        LoadDependencies();
+    }
+
+    private void LoadDependencies()
+    {
+        _dependencies.Clear();
+        foreach (var dep in DependencyService.All)
+            _dependencies.Add(new DependencyItem(dep));
+
+        DependenciesList.ItemsSource = _dependencies;
+        DepsFolderText.Text = DependencyService.DependenciesFolder;
     }
 
     private void LoadValues()
@@ -131,6 +146,51 @@ public sealed partial class SettingsPage : Page
         Process.Start(new ProcessStartInfo("explorer.exe", $"\"{SettingsService.Folder}\"") { UseShellExecute = true });
     }
 
+    private void OpenDepsFolder_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(DependencyService.DependenciesFolder);
+        Process.Start(new ProcessStartInfo("explorer.exe", $"\"{DependencyService.DependenciesFolder}\"") { UseShellExecute = true });
+    }
+
+    private async void DownloadDependency_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: DependencyItem item } || item.IsBusy)
+            return;
+
+        item.BeginDownload();
+
+        var progress = new Progress<DownloadProgress>(p => item.ReportProgress(p));
+
+        try
+        {
+            await DependencyService.DownloadAsync(item.Info, progress, item.CancellationToken);
+            item.EndDownload(error: null, cancelled: false);
+        }
+        catch (OperationCanceledException)
+        {
+            item.EndDownload(error: null, cancelled: true);
+        }
+        catch (Exception ex)
+        {
+            item.EndDownload(error: ex.Message, cancelled: false);
+        }
+    }
+
+    private void CancelDependency_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: DependencyItem item })
+            item.Cancel();
+    }
+
+    private void RemoveDependency_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: DependencyItem item } || item.IsBusy)
+            return;
+
+        DependencyService.Remove(item.Info);
+        item.RefreshState();
+    }
+
     private async void Reset_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new ContentDialog
@@ -151,4 +211,123 @@ public sealed partial class SettingsPage : Page
         Loc.Initialize(SettingsService.Current.Language);
         App.MainAppWindow.Reload(openSettings: true);
     }
+}
+
+/// <summary>
+/// View model for one dependency row in Settings.
+/// 设置页中单个依赖项的视图模型。
+/// </summary>
+public sealed class DependencyItem : INotifyPropertyChanged
+{
+    private CancellationTokenSource? _cts;
+    private bool _isInstalled;
+    private bool _isBusy;
+    private bool _isIndeterminate;
+    private double _progressValue;
+    private string _statusText = "";
+
+    public DependencyInfo Info { get; }
+    public string Name => Info.Name;
+    public string Description => Info.Description;
+
+    public bool IsBusy => _isBusy;
+    public double ProgressValue => _progressValue;
+    public bool IsIndeterminate => _isIndeterminate;
+    public string StatusText => _statusText;
+
+    public string DownloadButtonText => Loc.Get(_isInstalled ? "Dep.Reinstall" : "Dep.Download");
+    public Visibility DownloadButtonVisibility => _isBusy ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility CancelButtonVisibility => _isBusy ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility RemoveButtonVisibility => (!_isBusy && _isInstalled) ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility ProgressVisibility => _isBusy ? Visibility.Visible : Visibility.Collapsed;
+
+    public CancellationToken CancellationToken => _cts?.Token ?? CancellationToken.None;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public DependencyItem(DependencyInfo info)
+    {
+        Info = info;
+        RefreshState();
+    }
+
+    public void RefreshState()
+    {
+        _isInstalled = DependencyService.IsInstalled(Info);
+        _statusText = Loc.Get(_isInstalled ? "Dep.Installed" : "Dep.NotInstalled");
+        NotifyAll();
+    }
+
+    public void BeginDownload()
+    {
+        _cts?.Dispose();
+        _cts = new CancellationTokenSource();
+        _isBusy = true;
+        _isIndeterminate = true;
+        _progressValue = 0;
+        _statusText = Loc.Format("Dep.DownloadingBytes", DependencyService.FormatBytes(0));
+        NotifyAll();
+    }
+
+    public void ReportProgress(DownloadProgress progress)
+    {
+        if (progress.Phase == DependencyPhase.Extracting)
+        {
+            _isIndeterminate = true;
+            _statusText = Loc.Get("Dep.Extracting");
+        }
+        else if (progress.Percentage is double pct && progress.TotalBytes is long total)
+        {
+            _isIndeterminate = false;
+            _progressValue = pct;
+            _statusText = Loc.Format(
+                "Dep.Downloading",
+                pct,
+                DependencyService.FormatBytes(progress.BytesReceived),
+                DependencyService.FormatBytes(total));
+        }
+        else
+        {
+            _isIndeterminate = true;
+            _statusText = Loc.Format("Dep.DownloadingBytes", DependencyService.FormatBytes(progress.BytesReceived));
+        }
+
+        OnPropertyChanged(nameof(ProgressValue));
+        OnPropertyChanged(nameof(IsIndeterminate));
+        OnPropertyChanged(nameof(StatusText));
+    }
+
+    public void Cancel() => _cts?.Cancel();
+
+    public void EndDownload(string? error, bool cancelled)
+    {
+        _isBusy = false;
+        _isIndeterminate = false;
+        _progressValue = 0;
+        _isInstalled = DependencyService.IsInstalled(Info);
+
+        if (cancelled)
+            _statusText = Loc.Get("Dep.Cancelled");
+        else if (error is not null)
+            _statusText = Loc.Format("Dep.Failed", error);
+        else
+            _statusText = Loc.Get(_isInstalled ? "Dep.Installed" : "Dep.NotInstalled");
+
+        NotifyAll();
+    }
+
+    private void NotifyAll()
+    {
+        OnPropertyChanged(nameof(StatusText));
+        OnPropertyChanged(nameof(ProgressValue));
+        OnPropertyChanged(nameof(IsIndeterminate));
+        OnPropertyChanged(nameof(DownloadButtonText));
+        OnPropertyChanged(nameof(DownloadButtonVisibility));
+        OnPropertyChanged(nameof(CancelButtonVisibility));
+        OnPropertyChanged(nameof(RemoveButtonVisibility));
+        OnPropertyChanged(nameof(ProgressVisibility));
+    }
+
+    private void OnPropertyChanged([CallerMemberName] string? name = null)
+        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

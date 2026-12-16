@@ -1,0 +1,46 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Audio.AudioTrimPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Cuts an audio clip between start and end timestamps using FFmpeg. / 使用本地 FFmpeg 按起止时间截取音频片段。 -->
+
+    <ScrollViewer>
+        <Grid Padding="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="900" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="16">
+
+                <TextBlock Text="{l:L Key=Tool.audio-trim.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{l:L Key=Trim.AudioDesc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <InfoBar x:Name="MissingBar" Severity="Warning" Message="{l:L Key=Media.FfmpegMissing}" IsClosable="False" IsOpen="False" />
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Content="{l:L Key=Media.ChooseInput}" Click="PickFile_Click" />
+                    <TextBlock x:Name="FilePathText" Text="{l:L Key=Media.NoFile}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="StartBox" Header="{l:L Key=Trim.Start}" Text="00:00:00" FontFamily="{StaticResource MonoFont}" />
+                    <TextBox x:Name="EndBox" Grid.Column="1" Header="{l:L Key=Trim.End}" Text="00:00:30" FontFamily="{StaticResource MonoFont}" />
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button x:Name="TrimButton" Style="{StaticResource AccentButtonStyle}" Content="{l:L Key=Trim.Cut}" Click="Trim_Click" IsEnabled="False" />
+                    <Button x:Name="OpenFolderButton" Content="{l:L Key=Media.OpenOutputFolder}" Click="OpenFolder_Click" Visibility="Collapsed" />
+                </StackPanel>
+
+                <ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" />
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False" />
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

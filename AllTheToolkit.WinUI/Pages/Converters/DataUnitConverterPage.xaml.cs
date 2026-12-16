@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using AllTheToolkit.Core.Tools.Converters;
 using AllTheToolkit.WinUI.Localization;
@@ -8,6 +8,10 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace AllTheToolkit.WinUI.Pages.Converters;
 
+/// <summary>
+/// Converts data sizes and transfer rates across SI and IEC units.
+/// 在 SI 与 IEC 单位之间换算数据大小和传输速率。
+/// </summary>
 public sealed partial class DataUnitConverterPage : Page
 {
     private bool _initialized;
@@ -106,6 +110,10 @@ public sealed partial class DataUnitConverterPage : Page
     private void ValueInput_TextChanged(object sender, TextChangedEventArgs e) => UpdateResults();
 
     private void UnitSelector_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateResults();
+
+    // Copy the result text to the clipboard.
+
+    // 将结果文本复制到剪贴板。
 
     private void CopyButton_Click(object sender, RoutedEventArgs e)
     {

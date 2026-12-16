@@ -1,0 +1,41 @@
+<Page
+    x:Class="AllTheToolkit.WinUI.Pages.Text.LineToolsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:AllTheToolkit.WinUI.Localization">
+
+    <!-- Sorts, deduplicates, reverses, trims and numbers lines of text. / 对文本行执行排序、去重、反转、去空行与加行号操作。 -->
+
+    <Grid Padding="28" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="{l:L Key=Tool.line-tools.Name}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{l:L Key=Lines.Desc}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="{l:L Key=Lines.SortAsc}" Tag="SortAsc" Click="Op_Click" />
+                <Button Content="{l:L Key=Lines.SortDesc}" Tag="SortDesc" Click="Op_Click" />
+                <Button Content="{l:L Key=Lines.SortLen}" Tag="SortLen" Click="Op_Click" />
+                <Button Content="{l:L Key=Lines.Dedupe}" Tag="Dedupe" Click="Op_Click" />
+                <Button Content="{l:L Key=Lines.RemoveEmpty}" Tag="RemoveEmpty" Click="Op_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="{l:L Key=Lines.Trim}" Tag="Trim" Click="Op_Click" />
+                <Button Content="{l:L Key=Lines.Reverse}" Tag="Reverse" Click="Op_Click" />
+                <Button Content="{l:L Key=Lines.Number}" Tag="Number" Click="Op_Click" />
+                <Button Content="{l:L Key=Lines.Shuffle}" Tag="Shuffle" Click="Op_Click" />
+                <Button Content="{l:L Key=Common.Copy}" Click="Copy_Click" />
+                <Button Content="{l:L Key=Common.Clear}" Click="Clear_Click" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBox x:Name="TextInput" Grid.Row="2" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+    </Grid>
+</Page>
