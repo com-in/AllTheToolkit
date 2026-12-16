@@ -79,11 +79,34 @@
             </NavigationViewItem>
             <NavigationViewItem Content="{l:L Key=Nav.Converters}" Icon="Switch" Tag="Converters" />
             <NavigationViewItem Content="{l:L Key=Nav.Network}" Icon="Globe" Tag="Network" />
+            <NavigationViewItem Content="{l:L Key=Nav.Math}" Tag="Math">
+                <NavigationViewItem.Icon><FontIcon Glyph="&#xE8EF;" /></NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="{l:L Key=Nav.Statistics}" Tag="Statistics">
+                <NavigationViewItem.Icon><FontIcon Glyph="&#xE9D9;" /></NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="{l:L Key=Nav.Engineering}" Tag="Engineering">
+                <NavigationViewItem.Icon><FontIcon Glyph="&#xE950;" /></NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="{l:L Key=Nav.Planning}" Tag="Planning">
+                <NavigationViewItem.Icon><FontIcon Glyph="&#xE8C7;" /></NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="{l:L Key=Nav.Daily}" Tag="Daily">
+                <NavigationViewItem.Icon><FontIcon Glyph="&#xE80F;" /></NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="{l:L Key=Nav.Time}" Tag="Time">
+                <NavigationViewItem.Icon><FontIcon Glyph="&#xE823;" /></NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="{l:L Key=Nav.Tables}" Tag="Tables">
+                <NavigationViewItem.Icon><FontIcon Glyph="&#xE8FD;" /></NavigationViewItem.Icon>
+            </NavigationViewItem>
         </NavigationView.MenuItems>
 
         <Grid>
             <!-- Tool host / 工具页面容器 -->
-            <Frame x:Name="ToolFrame" Visibility="Collapsed" />
+            <!-- The shell manages navigation; avoid retaining hundreds of unused history entries.
+                 导航由主界面管理，不保留数百条不会被使用的页面堆栈记录。 -->
+            <Frame x:Name="ToolFrame" Visibility="Collapsed" IsNavigationStackEnabled="False" />
 
             <ScrollViewer x:Name="ShellContent">
                 <StackPanel Padding="28,20,28,28" Spacing="20">

@@ -1,7 +1,6 @@
 using System.Numerics;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -726,7 +725,7 @@ public static partial class DynamicToolCatalog
         }
         static string ScalarYaml(JsonElement v) => v.ValueKind switch
         {
-            JsonValueKind.String => Regex.IsMatch(v.GetString() ?? "", @"[:#\n]") ? JsonSerializer.Serialize(v.GetString()) : v.GetString() ?? "",
+            JsonValueKind.String => Regex.IsMatch(v.GetString() ?? "", @"[:#\n]") ? JsonSerializer.Serialize(v.GetString()!, ToolJsonContext.Default.String) : v.GetString() ?? "",
             JsonValueKind.Null => "null",
             _ => v.GetRawText()
         };
@@ -745,7 +744,7 @@ public static partial class DynamicToolCatalog
             string v = Uri.UnescapeDataString((eq >= 0 ? pair[(eq + 1)..] : "").Replace('+', ' '));
             dict[k] = v;
         }
-        return JsonSerializer.Serialize(dict, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        return JsonSerializer.Serialize(dict, ToolJsonContext.Pretty.Fields);
     }
 
     private static string JsonToQuery(string json)

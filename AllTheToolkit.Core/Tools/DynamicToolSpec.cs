@@ -35,7 +35,7 @@ public sealed record FormulaField(string LabelEn, string LabelZh, double Default
 /// Definition of a data-driven local tool.
 /// 数据驱动本地工具的完整定义。
 /// </summary>
-public sealed class DynamicToolSpec
+public sealed record DynamicToolSpec
 {
     public required string Id { get; init; }
     public required string Category { get; init; }

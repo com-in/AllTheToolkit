@@ -39,6 +39,13 @@ internal static class Strings
         ["Nav.Developer"] = ("Developer", "开发"),
         ["Nav.Converters"] = ("Converters", "转换器"),
         ["Nav.Network"] = ("Network", "网络"),
+        ["Nav.Math"] = ("Mathematics", "数学与几何"),
+        ["Nav.Statistics"] = ("Statistics", "数据统计"),
+        ["Nav.Engineering"] = ("Engineering", "工程与科学"),
+        ["Nav.Planning"] = ("Planning & costs", "财务与规划"),
+        ["Nav.Daily"] = ("Everyday", "生活实用"),
+        ["Nav.Time"] = ("Time & calendar", "时间与日历"),
+        ["Nav.Tables"] = ("Tables & lists", "表格与列表"),
         ["Nav.Settings"] = ("Settings", "设置"),
 
         // ── Home / 主页 ──
@@ -89,7 +96,7 @@ internal static class Strings
         ["Tool.color.Name"] = ("Color converter", "颜色转换"),
         ["Tool.color.Desc"] = ("HEX, RGB, HSL and CMYK", "HEX、RGB、HSL 与 CMYK 互转"),
         ["Tool.number-base.Name"] = ("Number base", "进制转换"),
-        ["Tool.number-base.Desc"] = ("Binary, octal, decimal, hex", "二、八、十、十六进制互转"),
+        ["Tool.number-base.Desc"] = ("Binary, hex and arbitrary bases 2–36", "二、十六及 2–36 任意进制转换"),
         ["Tool.url-codec.Name"] = ("URL encoder", "URL 编解码"),
         ["Tool.url-codec.Desc"] = ("Encode, decode and parse URLs", "URL 编解码与参数解析"),
         ["Tool.jwt.Name"] = ("JWT decoder", "JWT 解码"),
@@ -365,7 +372,8 @@ internal static class Strings
         ["Color.Desc"] = ("Pick or enter a color to convert between HEX, RGB, HSL and CMYK.", "选择或输入颜色，实时在 HEX、RGB、HSL 与 CMYK 之间转换。"),
 
         // ── Number Base / 进制 ──
-        ["Base.Desc"] = ("Convert integers between binary, octal, decimal and hexadecimal.", "在二进制、八进制、十进制和十六进制之间实时转换整数。"),
+        ["Base.Custom"] = ("Base (2–36)", "自选进制 (2–36)"),
+        ["Base.Desc"] = ("Edit any field to convert the same integer across bases 2–36.", "编辑任一数值，同步换算 2 到 36 进制的整数。"),
         ["Base.Bin"] = ("Binary (2)", "二进制 (2)"),
         ["Base.Oct"] = ("Octal (8)", "八进制 (8)"),
         ["Base.Dec"] = ("Decimal (10)", "十进制 (10)"),

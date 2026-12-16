@@ -4,15 +4,23 @@ using System.Text;
 namespace AllTheToolkit.Core.Tools.Converters;
 
 /// <summary>
-/// Converts arbitrary-size integers between base 2, 8, 10 and 16.
-/// 在二进制、八进制、十进制和十六进制之间转换任意大小整数。
+/// Converts arbitrary-size integers between bases 2–36.
+/// 在 2 到 36 进制之间转换任意大小整数。
 /// </summary>
 public static class NumberBaseConverter
 {
-    private const string Digits = "0123456789ABCDEF";
+    private const string Digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    // Reject base one before DivRem: dividing by one would never make progress.
+    // 在整除之前排除一进制，否则余数转换循环不会结束。
+    private static void CheckBase(int radix)
+    {
+        if (radix is < 2 or > 36) throw new FormatException("Base must be 2–36 / 进制必须在 2 到 36 之间");
+    }
 
     public static BigInteger Parse(string input, int fromBase)
     {
+        CheckBase(fromBase);
         if (string.IsNullOrWhiteSpace(input))
             throw new FormatException("Empty input.");
 
@@ -46,6 +54,7 @@ public static class NumberBaseConverter
 
     public static string Format(BigInteger value, int toBase)
     {
+        CheckBase(toBase);
         if (value.IsZero)
             return "0";
 

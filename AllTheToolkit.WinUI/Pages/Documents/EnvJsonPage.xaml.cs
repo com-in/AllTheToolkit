@@ -1,5 +1,5 @@
+using AllTheToolkit.Core.Tools;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 using AllTheToolkit.WinUI.Services;
 using Microsoft.UI.Xaml;
@@ -64,11 +64,7 @@ public sealed partial class EnvJsonPage : Page
             string val = line[(eq + 1)..].Trim().Trim('"');
             dict[key] = val;
         }
-        return JsonSerializer.Serialize(dict, new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-        });
+        return JsonSerializer.Serialize(dict, ToolJsonContext.Pretty.Fields);
     }
 
     private static string JsonToEnv(string json)

@@ -18,7 +18,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-rule72",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "Rule of 72 (Doubling Time)",
             NameZh = "72 法则（资产翻倍年限）",
@@ -38,7 +38,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-margin-markup",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "Profit Margin & Markup",
             NameZh = "毛利率与加价率计算",
@@ -58,7 +58,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-breakeven",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "Break-Even Calculator",
             NameZh = "盈亏平衡点计算",
@@ -79,7 +79,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-inflation",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "Inflation Calculator",
             NameZh = "通胀与购买力估算",
@@ -98,7 +98,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-salary-hourly",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "Salary ⇄ Hourly Rate",
             NameZh = "年薪 / 月薪 / 时薪换算",
@@ -117,7 +117,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-vat",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "VAT / Sales Tax Calculator",
             NameZh = "增值税 / 含税价计算",
@@ -138,7 +138,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-dca-avg",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "Average Cost (DCA) Calculator",
             NameZh = "补仓 / 定投成本均价计算",
@@ -163,7 +163,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "time-duration-sum",
-            Category = "Converters",
+            Category = "Time",
             Glyph = "\uEC92",
             NameEn = "Time Duration Adder",
             NameZh = "多段时长累加计算",
@@ -178,7 +178,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "time-iso-week",
-            Category = "Converters",
+            Category = "Time",
             Glyph = "\uEC92",
             NameEn = "ISO Week & Day-of-Year",
             NameZh = "ISO 周数与年度日历信息",
@@ -193,7 +193,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "time-workdays-add",
-            Category = "Converters",
+            Category = "Time",
             Glyph = "\uEC92",
             NameEn = "Business Day Deadline",
             NameZh = "工作日截止日期推算",
@@ -213,7 +213,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "health-water-protein",
-            Category = "Converters",
+            Category = "Daily",
             Glyph = "\uE8EF",
             NameEn = "Water & Protein Intake",
             NameZh = "每日饮水与蛋白质估算",
@@ -232,7 +232,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "health-hr-zones",
-            Category = "Converters",
+            Category = "Daily",
             Glyph = "\uE8EF",
             NameEn = "Heart Rate Zones",
             NameZh = "运动心率训练区间",

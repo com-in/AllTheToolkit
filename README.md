@@ -20,11 +20,15 @@ AllTheToolkit (ATT) is an open-source project that brings common online utilitie
 - **Lightweight** — Low resource usage with on-demand component loading.
 - **Context Menu Integration** — Access tools directly from the system context menu.
 - **Free and Open Source** — Completely free, with publicly available source code.
-- **Hundreds of Tools** — A wide range of utilities in one application.
+- **[600 tools in the Windows catalog](docs/TOOLS.md)** — Search by English or Chinese name or ID. Reverse directions, presets and legacy shortcuts do not add cards.
 - **Cross-Platform** — Supports Windows, Linux, and macOS.
 - **Automatic Updates** — No need to download new releases manually.
 - **Plugin Support** — Extend functionality through plugins.
 - **No Background Processes** — No background residency, no startup entries. Closing means exiting.
+
+## Development and checks
+
+See [the bilingual development guide](docs/DEVELOPMENT.md) for the Windows build, offline regression suite and compiled WinUI self-check. Try `table-asof`, `video-shift-srt`, `json-diff` or `algo-critical` in the search box.
 
 ## License
 

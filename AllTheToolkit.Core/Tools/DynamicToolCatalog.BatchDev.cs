@@ -692,7 +692,7 @@ public static partial class DynamicToolCatalog
             else sb.AppendLine($"req.Headers.TryAddWithoutValidation(\"{k}\", \"{v}\");");
         }
         if (bodyMatch.Success)
-            sb.AppendLine($"req.Content = new StringContent({JsonSerializer.Serialize(bodyMatch.Groups[1].Value)}, Encoding.UTF8, \"{contentType}\");");
+            sb.AppendLine($"req.Content = new StringContent({JsonSerializer.Serialize(bodyMatch.Groups[1].Value, ToolJsonContext.Default.String)}, Encoding.UTF8, \"{contentType}\");");
         sb.AppendLine("using var res = await client.SendAsync(req);");
         sb.AppendLine("string body = await res.Content.ReadAsStringAsync();");
         return sb.ToString();

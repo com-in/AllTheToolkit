@@ -1,5 +1,4 @@
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace AllTheToolkit.Core.Tools.Documents;
@@ -31,11 +30,7 @@ public static class CsvJsonConverter
             list.Add(obj);
         }
 
-        return JsonSerializer.Serialize(list, new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-        });
+        return JsonSerializer.Serialize(list, ToolJsonContext.Pretty.Rows);
     }
 
     public static string JsonToCsv(string json, char delimiter = ',')

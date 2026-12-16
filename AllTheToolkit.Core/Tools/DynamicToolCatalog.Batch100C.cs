@@ -16,7 +16,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-fibonacci",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Fibonacci Sequence",
             NameZh = "斐波那契数列生成",
@@ -38,7 +38,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-collatz",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Collatz (3n+1) Explorer",
             NameZh = "考拉兹 (3n+1) 序列计算",
@@ -61,31 +61,11 @@ public static partial class DynamicToolCatalog
             }
         });
 
-        // 53. Arbitrary Base Converter (Base 2–36) / 任意进制转换 (2–36 进制)
-        list.Add(new DynamicToolSpec
-        {
-            Id = "math-base-any",
-            Category = "Converters",
-            Glyph = "\uE8EF",
-            NameEn = "Arbitrary Base (2–36)",
-            NameZh = "任意进制转换 (2–36)",
-            DescEn = "Convert an integer between any two bases from 2 to 36 (format: from->to)",
-            DescZh = "在 2 到 36 任意进制间转换整数（参数格式：源进制->目标进制）",
-            Kind = DynamicToolKind.TwoTextInput,
-            InputLabelEn = "Number",
-            InputLabelZh = "待转换数字",
-            Input2LabelEn = "FromBase->ToBase (e.g. 10->36)",
-            Input2LabelZh = "源进制->目标进制（如 10->36）",
-            DefaultInput = "20261216",
-            DefaultInput2 = "10->36",
-            TwoTextFunc = ConvertArbitraryBase
-        });
-
         // 54. Decimal to Simplified Fraction / 小数化简分数
         list.Add(new DynamicToolSpec
         {
             Id = "math-fraction",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Decimal → Fraction",
             NameZh = "小数转最简分数",
@@ -100,7 +80,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-linear-2x2",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "2×2 Linear System Solver",
             NameZh = "二元一次方程组求解",
@@ -120,7 +100,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-line-2pts",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Line & Distance (2 Points)",
             NameZh = "两点直线方程与距离",
@@ -146,7 +126,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-triangle-sss",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Triangle Solver (SSS)",
             NameZh = "三角形三边求解（海伦公式）",
@@ -172,7 +152,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-polygon",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Regular Polygon Calculator",
             NameZh = "正多边形计算器",
@@ -195,7 +175,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-ellipse",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Ellipse Calculator",
             NameZh = "椭圆面积与周长",
@@ -218,7 +198,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-trapezoid",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Trapezoid & Frustum",
             NameZh = "梯形与圆台计算",
@@ -238,7 +218,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-torus",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Torus Calculator",
             NameZh = "圆环体 (Torus) 计算",
@@ -258,7 +238,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-log-root",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Logarithm & Nth Root",
             NameZh = "对数与 N 次方根",
@@ -277,7 +257,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-trig",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Trigonometry Calculator",
             NameZh = "三角函数计算器",
@@ -297,7 +277,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-zscore",
-            Category = "Converters",
+            Category = "Statistics",
             Glyph = "\uE8EF",
             NameEn = "Z-Score & Normal CDF",
             NameZh = "Z 分数与正态分布百分位",
@@ -318,7 +298,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-vector3d",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "3D Vector Calculator",
             NameZh = "三维向量点积与叉积",
@@ -338,7 +318,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-freefall",
-            Category = "Converters",
+            Category = "Engineering",
             Glyph = "\uE8EF",
             NameEn = "Free Fall Calculator",
             NameZh = "自由落体计算",
@@ -360,7 +340,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-projectile",
-            Category = "Converters",
+            Category = "Engineering",
             Glyph = "\uE8EF",
             NameEn = "Projectile Motion",
             NameZh = "斜抛运动计算",
@@ -384,7 +364,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-ideal-gas",
-            Category = "Converters",
+            Category = "Engineering",
             Glyph = "\uE8EF",
             NameEn = "Ideal Gas Law (PV=nRT)",
             NameZh = "理想气体方程 (PV=nRT)",
@@ -404,7 +384,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-wavelength",
-            Category = "Converters",
+            Category = "Engineering",
             Glyph = "\uE8EF",
             NameEn = "Frequency → Wavelength",
             NameZh = "频率与波长换算",
@@ -426,7 +406,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-decibel",
-            Category = "Developer",
+            Category = "Engineering",
             Glyph = "\uE943",
             NameEn = "Decibel (dB / dBm) Calculator",
             NameZh = "分贝 (dB / dBm) 换算",
@@ -446,7 +426,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-rc-filter",
-            Category = "Developer",
+            Category = "Engineering",
             Glyph = "\uE943",
             NameEn = "RC Filter Cutoff",
             NameZh = "RC 滤波器截止频率",
@@ -468,7 +448,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-led-resistor",
-            Category = "Developer",
+            Category = "Engineering",
             Glyph = "\uE943",
             NameEn = "LED Resistor Calculator",
             NameZh = "LED 限流电阻计算",
@@ -491,7 +471,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-battery-life",
-            Category = "Converters",
+            Category = "Engineering",
             Glyph = "\uE8EF",
             NameEn = "Battery Runtime Estimator",
             NameZh = "电池续航时间估算",
@@ -511,7 +491,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-dilution",
-            Category = "Converters",
+            Category = "Engineering",
             Glyph = "\uE8EF",
             NameEn = "Solution Dilution (C₁V₁=C₂V₂)",
             NameZh = "溶液稀释计算 (C₁V₁=C₂V₂)",
@@ -531,7 +511,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-ph",
-            Category = "Converters",
+            Category = "Engineering",
             Glyph = "\uE8EF",
             NameEn = "pH / pOH Calculator",
             NameZh = "pH / pOH 酸碱度计算",
@@ -549,35 +529,6 @@ public static partial class DynamicToolCatalog
     }
 
     // ── Batch C algorithm helpers / 批次 C 算法辅助实现 ──
-
-    private static string ConvertArbitraryBase(string numStr, string basesSpec)
-    {
-        const string digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        string[] parts = (basesSpec ?? "").Split("->", 2);
-        if (parts.Length != 2 || !int.TryParse(parts[0].Trim(), out int fromB) || !int.TryParse(parts[1].Trim(), out int toB) || fromB is < 2 or > 36 || toB is < 2 or > 36)
-            throw new FormatException("Use 'fromBase->toBase' with bases between 2 and 36 (e.g. 10->36).");
-
-        string s = (numStr ?? "").Trim().ToUpperInvariant();
-        if (s.Length == 0) return "";
-        bool neg = s.StartsWith('-');
-        if (neg) s = s[1..];
-
-        BigInteger val = 0;
-        foreach (char c in s)
-        {
-            int d = digits.IndexOf(c);
-            if (d < 0 || d >= fromB) throw new FormatException($"Invalid digit '{c}' for base {fromB}.");
-            val = val * fromB + d;
-        }
-
-        if (val.IsZero) return "0";
-        var sb = new StringBuilder();
-        while (val > 0) { val = BigInteger.DivRem(val, toB, out var rem); sb.Append(digits[(int)rem]); }
-        if (neg) sb.Append('-');
-        var arr = sb.ToString().ToCharArray();
-        Array.Reverse(arr);
-        return new string(arr);
-    }
 
     private static string DecimalToFraction(double x)
     {

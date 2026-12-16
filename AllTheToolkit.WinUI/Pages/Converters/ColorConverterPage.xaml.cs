@@ -14,7 +14,9 @@ namespace AllTheToolkit.WinUI.Pages.Converters;
 /// </summary>
 public sealed partial class ColorConverterPage : Page
 {
-    private bool _updating;
+    // Slider defaults raise ValueChanged while later XAML fields are still null.
+    // XAML 载入默认滑块值时可能提前触发事件，此时后续控件尚未初始化。
+    private bool _updating = true;
 
     public sealed record ColorRow(string Label, string Value);
 

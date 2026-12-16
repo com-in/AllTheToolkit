@@ -1,5 +1,4 @@
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace AllTheToolkit.Core.Tools.Developer;
@@ -40,10 +39,6 @@ public static class JwtDecoder
     private static string PrettyJson(string raw)
     {
         using var doc = JsonDocument.Parse(raw);
-        return JsonSerializer.Serialize(doc.RootElement, new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-        });
+        return JsonSerializer.Serialize(doc.RootElement, ToolJsonContext.Pretty.JsonElement);
     }
 }

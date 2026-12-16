@@ -16,31 +16,47 @@ public sealed partial class NumberBasePage : Page
     public NumberBasePage()
     {
         InitializeComponent();
+        RadixA.ValueChanged += (_, _) => ChangeRadix(RadixA, CustomA);
+        RadixB.ValueChanged += (_, _) => ChangeRadix(RadixB, CustomB);
         DecBox.Text = "255";
     }
+
+    // Preserve the current integer when the user changes a display base.
+    // 改变显示进制时保留当前整数值。
+    private void ChangeRadix(NumberBox selector, TextBox target)
+    {
+        if (!double.IsFinite(selector.Value) || selector.Value != Math.Truncate(selector.Value))
+        {
+            selector.Value = int.Parse((string)target.Tag);
+            return;
+        }
+        target.Tag = ((int)selector.Value).ToString();
+        Synchronize(DecBox, 10);
+    }
+
+    private void CopyCustom_Click(object sender, RoutedEventArgs e) =>
+        UiHelpers.Copy(sender is Button { Tag: "A" } ? CustomA.Text : CustomB.Text, sender as FrameworkElement);
 
     private void Box_Changed(object sender, TextChangedEventArgs e)
     {
         if (_updating || sender is not TextBox source || source.Tag is not string tag || !int.TryParse(tag, out int fromBase))
             return;
 
+        Synchronize(source, fromBase);
+    }
+
+    private void Synchronize(TextBox source, int fromBase)
+    {
         _updating = true;
         ErrorBar.IsOpen = false;
 
         try
         {
-            if (string.IsNullOrWhiteSpace(source.Text))
-            {
-                DecBox.Text = HexBox.Text = OctBox.Text = BinBox.Text = "";
-            }
-            else
-            {
-                var value = NumberBaseConverter.Parse(source.Text, fromBase);
-                if (fromBase != 10) DecBox.Text = NumberBaseConverter.Format(value, 10);
-                if (fromBase != 16) HexBox.Text = NumberBaseConverter.Format(value, 16);
-                if (fromBase != 8) OctBox.Text = NumberBaseConverter.Format(value, 8);
-                if (fromBase != 2) BinBox.Text = NumberBaseConverter.Format(value, 2);
-            }
+            var value = string.IsNullOrWhiteSpace(source.Text) ? (System.Numerics.BigInteger?)null
+                : NumberBaseConverter.Parse(source.Text, fromBase);
+            foreach (var box in new[] { DecBox, HexBox, OctBox, BinBox, CustomA, CustomB })
+                if (box != source)
+                    box.Text = value.HasValue ? NumberBaseConverter.Format(value.Value, int.Parse((string)box.Tag)) : "";
         }
         catch (Exception ex)
         {

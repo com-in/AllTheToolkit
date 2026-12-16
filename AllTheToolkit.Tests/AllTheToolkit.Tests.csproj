@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <!-- Mirror Release trimming restrictions during ordinary regression runs.
+         日常测试也采用发布裁剪时的 JSON 限制，提前发现反射依赖。 -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AllTheToolkit.Core/AllTheToolkit.Core.csproj" />
+  </ItemGroup>
+</Project>

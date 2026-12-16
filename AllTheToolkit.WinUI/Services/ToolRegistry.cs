@@ -28,16 +28,21 @@ public sealed record ToolInfo(string Id, string Category, string Glyph, Type? Pa
 }
 
 /// <summary>
-/// Central list of all 1,000+ tools.
-/// 所有 1000+ 工具的集中注册表。
+/// Unified registry for native pages and domain modules.
+/// 统一管理原生页面和领域工具模块。
 /// </summary>
 public static class ToolRegistry
 {
     public static IReadOnlyList<ToolInfo> All { get; } = BuildAll();
 
-    private static List<ToolInfo> BuildAll()
+    // Build once; favorites, recents and search need no per-keystroke table lookups.
+    // 统一建立索引；收藏、最近记录和搜索无需重复遍历本地化字典。
+    private static readonly Dictionary<string, ToolInfo> Index = All.ToDictionary(t => t.Id, StringComparer.Ordinal);
+    private static readonly (ToolInfo Tool, string[] Terms)[] SearchIndex = All.Select(CreateSearchEntry).ToArray();
+
+    private static IReadOnlyList<ToolInfo> BuildAll()
     {
-        var list = new List<ToolInfo>(1100)
+        var list = new List<ToolInfo>()
         {
             // Converters / 转换器
             new("data-unit", "Converters", "\uE8EF", typeof(DataUnitConverterPage)),
@@ -103,30 +108,35 @@ public static class ToolRegistry
         foreach (var spec in DynamicToolCatalog.All)
             list.Add(new ToolInfo(spec.Id, spec.Category, spec.Glyph, typeof(DynamicToolPage), spec));
 
-        return list;
+        return list.AsReadOnly();
     }
 
-    public static ToolInfo? Find(string id) => All.FirstOrDefault(t => t.Id == id);
+    public static ToolInfo? Find(string id) => Index.GetValueOrDefault(ToolIds.Canonical(id));
 
-    /// <summary>
-    /// Matches id, or name/description in either language.
-    /// 按 ID 或任一语言的名称 / 描述匹配。
-    /// </summary>
+    private static (ToolInfo, string[]) CreateSearchEntry(ToolInfo tool)
+    {
+        var spec = tool.Spec;
+        var name = Strings.Table.GetValueOrDefault($"Tool.{tool.Id}.Name");
+        var description = Strings.Table.GetValueOrDefault($"Tool.{tool.Id}.Desc");
+        return (tool, [tool.Id, .. ToolIds.Aliases(tool.Id),
+            spec?.NameEn ?? name.En ?? "", spec?.NameZh ?? name.Zh ?? "",
+            spec?.DescEn ?? description.En ?? "", spec?.DescZh ?? description.Zh ?? ""]);
+    }
+
+    // Match either language even when the shell is set to the other one.
+    // 中英文均可搜索，与当前界面语言无关。
     public static IEnumerable<ToolInfo> Search(string query)
     {
         query = query.Trim();
-
-        if (query.Length == 0)
-            return Enumerable.Empty<ToolInfo>();
-
-        return All.Where(t =>
-            Matches(t.Id) ||
-            (t.Spec is not null
-                ? Matches(t.Spec.NameEn) || Matches(t.Spec.NameZh) || Matches(t.Spec.DescEn) || Matches(t.Spec.DescZh)
-                : Matches(Strings.Table.GetValueOrDefault($"Tool.{t.Id}.Name").En) ||
-                  Matches(Strings.Table.GetValueOrDefault($"Tool.{t.Id}.Name").Zh) ||
-                  Matches(t.Description)));
-
-        bool Matches(string? s) => s?.Contains(query, StringComparison.CurrentCultureIgnoreCase) == true;
+        if (query.Length == 0) yield break;
+        foreach (var entry in SearchIndex)
+        {
+            foreach (var term in entry.Terms)
+            {
+                if (!term.Contains(query, StringComparison.OrdinalIgnoreCase)) continue;
+                yield return entry.Tool;
+                break;
+            }
+        }
     }
 }

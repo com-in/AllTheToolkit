@@ -54,6 +54,24 @@
                     <Button Grid.Column="1" VerticalAlignment="Bottom" Click="CopyBin_Click" ToolTipService.ToolTip="{l:L Key=Common.Copy}"><FontIcon Glyph="&#xE8C8;" /></Button>
                 </Grid>
 
+                <!-- Keep both custom bases editable alongside the four standard views. / 两个自选进制和四个标准进制同步编辑。 -->
+                <Grid ColumnSpacing="8" RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="132" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <NumberBox x:Name="RadixA" Header="{l:L Key=Base.Custom}" Minimum="2" Maximum="36" Value="36" SpinButtonPlacementMode="Compact" />
+                    <NumberBox x:Name="RadixB" Grid.Row="1" Minimum="2" Maximum="36" Value="12" SpinButtonPlacementMode="Compact" AutomationProperties.Name="{l:L Key=Base.Custom}" />
+                    <TextBox x:Name="CustomA" Grid.Column="1" VerticalAlignment="Bottom" FontFamily="{StaticResource MonoFont}" Header="A" Tag="36" TextChanged="Box_Changed" />
+                    <TextBox x:Name="CustomB" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" FontFamily="{StaticResource MonoFont}" AutomationProperties.Name="B" Tag="12" TextChanged="Box_Changed" />
+                    <Button Grid.Column="2" VerticalAlignment="Bottom" Click="CopyCustom_Click" Tag="A" ToolTipService.ToolTip="{l:L Key=Common.Copy}"><FontIcon Glyph="&#xE8C8;" /></Button>
+                    <Button Grid.Column="2" Grid.Row="1" VerticalAlignment="Bottom" Click="CopyCustom_Click" Tag="B" ToolTipService.ToolTip="{l:L Key=Common.Copy}"><FontIcon Glyph="&#xE8C8;" /></Button>
+                </Grid>
             </StackPanel>
         </Grid>
     </ScrollViewer>

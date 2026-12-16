@@ -1,3 +1,4 @@
+using System.Globalization;
 using AllTheToolkit.Core.Tools;
 using AllTheToolkit.WinUI.Localization;
 using AllTheToolkit.WinUI.Services;
@@ -200,7 +201,7 @@ public sealed partial class DynamicToolPage : Page
         if (_spec?.ForwardNumFunc is null) return;
         _updating = true;
         ErrorBar.IsOpen = false;
-        if (double.TryParse(NumFromBox.Text, out double v) && double.IsFinite(v))
+        if (double.TryParse(NumFromBox.Text, NumberStyles.Float, Loc.Culture, out double v) && double.IsFinite(v))
             NumToBox.Text = _spec.ForwardNumFunc(v).ToString("G12", Loc.Culture);
         else
             NumToBox.Text = "";
@@ -212,7 +213,7 @@ public sealed partial class DynamicToolPage : Page
         if (_spec?.ReverseNumFunc is null) return;
         _updating = true;
         ErrorBar.IsOpen = false;
-        if (double.TryParse(NumToBox.Text, out double v) && double.IsFinite(v))
+        if (double.TryParse(NumToBox.Text, NumberStyles.Float, Loc.Culture, out double v) && double.IsFinite(v))
             NumFromBox.Text = _spec.ReverseNumFunc(v).ToString("G12", Loc.Culture);
         else
             NumFromBox.Text = "";
@@ -252,7 +253,7 @@ public sealed partial class DynamicToolPage : Page
         double[] values = new double[_formulaBoxes.Count];
         for (int i = 0; i < _formulaBoxes.Count; i++)
         {
-            if (!double.TryParse(_formulaBoxes[i].Text, out values[i]) || !double.IsFinite(values[i]))
+            if (!double.TryParse(_formulaBoxes[i].Text, NumberStyles.Float, Loc.Culture, out values[i]) || !double.IsFinite(values[i]))
             {
                 FormulaResultText.Text = "";
                 return;

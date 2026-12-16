@@ -594,7 +594,7 @@ public static partial class DynamicToolCatalog
                     try
                     {
                         using var doc = JsonDocument.Parse(candidate);
-                        results.Add(JsonSerializer.Serialize(doc.RootElement, new JsonSerializerOptions { WriteIndented = true }));
+                        results.Add(JsonSerializer.Serialize(doc.RootElement, ToolJsonContext.Pretty.JsonElement));
                         i = j;
                     }
                     catch { /* Not valid JSON; keep scanning */ }

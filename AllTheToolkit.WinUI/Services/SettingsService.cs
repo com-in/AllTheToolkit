@@ -1,3 +1,4 @@
+using AllTheToolkit.Core.Tools;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -45,7 +46,12 @@ public static class SettingsService
             if (File.Exists(FilePath))
             {
                 string json = File.ReadAllText(FilePath);
-                return JsonSerializer.Deserialize(json, SettingsJsonContext.Default.AppSettings) ?? new();
+                var settings = JsonSerializer.Deserialize(json, SettingsJsonContext.Default.AppSettings) ?? new();
+                // Normalize aliases in memory only. Preserve order; the first recent result wins.
+                // 只在内存中合并历史别名，保留原有顺序并优先保留最近访问项。
+                settings.Favorites = Normalize(settings.Favorites);
+                settings.Recent = Normalize(settings.Recent);
+                return settings;
             }
         }
         catch (Exception)
@@ -56,6 +62,9 @@ public static class SettingsService
 
         return new AppSettings();
     }
+
+    private static List<string> Normalize(List<string>? ids) =>
+        (ids ?? []).Where(s => !string.IsNullOrWhiteSpace(s)).Select(ToolIds.Canonical).Distinct().ToList();
 
     public static void Save()
     {

@@ -23,8 +23,8 @@ public static partial class DynamicToolCatalog
             Id = "text-caesar",
             Category = "Text",
             Glyph = "\uE72E",
-            NameEn = "Caesar Cipher",
-            NameZh = "凯撒密码",
+            NameEn = "Caesar Cipher / ROT13",
+            NameZh = "凯撒密码 / ROT13",
             DescEn = "Encrypt or decrypt ASCII text with any shift (1–25)",
             DescZh = "使用任意偏移量（1–25）加解密英文字母",
             Kind = DynamicToolKind.TwoTextInput,
@@ -34,12 +34,12 @@ public static partial class DynamicToolCatalog
             ReverseModeZh = "解密",
             InputLabelEn = "Text",
             InputLabelZh = "文本",
-            Input2LabelEn = "Shift (integer)",
-            Input2LabelZh = "偏移量（整数）",
+            Input2LabelEn = "Shift (13 for ROT13)",
+            Input2LabelZh = "偏移量（输入 13 使用 ROT13）",
             DefaultInput = "Hello AllTheToolkit!",
-            DefaultInput2 = "3",
-            TwoTextFunc = (t, k) => CaesarShift(t, int.TryParse(k.Trim(), out int s) ? s : 3),
-            TwoTextReverseFunc = (t, k) => CaesarShift(t, -(int.TryParse(k.Trim(), out int s) ? s : 3))
+            DefaultInput2 = "13",
+            TwoTextFunc = (t, k) => CaesarShift(t, int.TryParse(k.Trim(), out int s) ? s % 26 : 13),
+            TwoTextReverseFunc = (t, k) => CaesarShift(t, -(int.TryParse(k.Trim(), out int s) ? s % 26 : 13))
         });
 
         // 16. Vigenère Cipher / 维吉尼亚密码
@@ -213,7 +213,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-gcd-lcm",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "GCD & LCM Calculator",
             NameZh = "最大公约数与最小公倍数",
@@ -235,7 +235,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-prime",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Prime Factorizer",
             NameZh = "质数判定与因数分解",
@@ -250,7 +250,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-combinatorics",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "Permutations & Combinations",
             NameZh = "排列组合 (nPr / nCr / n!)",
@@ -275,7 +275,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-stats",
-            Category = "Converters",
+            Category = "Statistics",
             Glyph = "\uE8EF",
             NameEn = "Statistics Calculator",
             NameZh = "描述性统计计算",
@@ -290,7 +290,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "math-matrix2x2",
-            Category = "Converters",
+            Category = "Math",
             Glyph = "\uE8EF",
             NameEn = "2×2 Matrix Calculator",
             NameZh = "2×2 矩阵计算器",
@@ -319,7 +319,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "time-date-diff",
-            Category = "Converters",
+            Category = "Time",
             Glyph = "\uEC92",
             NameEn = "Date Difference & Age",
             NameZh = "日期间隔与工作日计算",
@@ -339,7 +339,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "time-world-clock",
-            Category = "Converters",
+            Category = "Time",
             Glyph = "\uEC92",
             NameEn = "World Time Converter",
             NameZh = "世界城市时间换算",
@@ -356,7 +356,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-tip-split",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "Tip & Bill Splitter",
             NameZh = "小费与 AA 分摊",
@@ -382,7 +382,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "fin-cagr-roi",
-            Category = "Converters",
+            Category = "Planning",
             Glyph = "\uE8EF",
             NameEn = "ROI & CAGR Calculator",
             NameZh = "ROI 与年化收益率 (CAGR)",
@@ -408,7 +408,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "health-bmr-tdee",
-            Category = "Converters",
+            Category = "Daily",
             Glyph = "\uE8EF",
             NameEn = "BMR & TDEE Calories",
             NameZh = "基础代谢 (BMR) 与热量消耗",
@@ -434,7 +434,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "health-running-pace",
-            Category = "Converters",
+            Category = "Daily",
             Glyph = "\uE8EF",
             NameEn = "Running Pace Calculator",
             NameZh = "跑步配速与完赛时间",
@@ -461,7 +461,7 @@ public static partial class DynamicToolCatalog
         list.Add(new DynamicToolSpec
         {
             Id = "phys-voltage-divider",
-            Category = "Developer",
+            Category = "Engineering",
             Glyph = "\uE943",
             NameEn = "Voltage Divider Calculator",
             NameZh = "电阻分压计算器",
